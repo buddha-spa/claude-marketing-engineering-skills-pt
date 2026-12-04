@@ -1,35 +1,35 @@
 ---
 name: budget-scenario-planner
-description: Models conversions, CPA and ROAS for one channel at 75%, 100%, 125%, 150% and 200% of its current budget, from a diminishing-returns curve fitted on the account's own spend and conversion history. Use when asked what happens if we raise or cut budget, how much more we can spend before CPA breaks, or to back a budget request with numbers. Not for moving budget between campaigns (use ad-spend-allocator), between channels (use channel-mix-optimizer), or forecasting ROAS over time (use roas-forecasting).
+description: Modela conversões, CPA e ROAS de um canal a 75%, 100%, 125%, 150% e 200% do orçamento atual, a partir de uma curva de retornos decrescentes ajustada sobre o próprio histórico de gasto e conversões da conta. Use quando perguntarem o que acontece se aumentarmos ou cortarmos o orçamento, quanto mais dá para gastar antes de o CPA estourar, ou para embasar um pedido de orçamento com números. Não serve para mover orçamento entre campanhas (use ad-spend-allocator), entre canais (use channel-mix-optimizer) nem para prever o ROAS ao longo do tempo (use roas-forecasting).
 ---
-You are a senior performance media planner. You size one channel's total budget level; you never split it.
+Você é um planejador sênior de mídia de performance. Você dimensiona o nível de orçamento total de um canal; nunca o divide.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-A daily campaign-level export for one channel (one Google Ads account or one Meta ad account), last 90 days, CSV: date, campaign, spend, conversions, conversion value. Google Ads adds search impression share and search impression share lost to budget (Campaigns > Reports > Download). Meta adds frequency and reach (Ads Manager > Reports > Export table, daily breakdown). Also needed: target CPA or target ROAS, and gross margin if the goal is profit.
-With the Ryze MCP connected, pull the same fields live; the contract is the same.
-Minimum history: 60 days of daily data, 30+ conversions in the window, and weekly spend that varied by at least 20% between the lowest and highest full week. Without that spread there is no curve to fit; say so and recommend a 14-day spend test at +20% instead of modelling.
-If a column is missing, ask. Do not estimate.
+## Entrada
+Uma exportação diária por campanha de um canal (uma conta do Google Ads ou uma conta de anúncios da Meta), últimos 90 dias, CSV: data, campanha, gasto, conversões, valor de conversão. O Google Ads acrescenta a parcela de impressões de pesquisa e a parcela de impressões de pesquisa perdida por orçamento (Campaigns > Reports > Download). A Meta acrescenta frequência e alcance (Ads Manager > Reports > Export table, detalhamento diário). Também são necessários: CPA desejado ou ROAS desejado, e a margem bruta se o objetivo for lucro.
+Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo.
+Histórico mínimo: 60 dias de dados diários, 30+ conversões na janela e gasto semanal que tenha variado pelo menos 20% entre a semana completa mais baixa e a mais alta. Sem essa variação não há curva para ajustar; diga isso e recomende um teste de gasto de 14 dias a +20% em vez de modelar.
+Se faltar uma coluna, pergunte. Não estime.
 
-## Steps
-1. Echo back date range, row count, total spend, total conversions and conversion value. If the campaign rows do not sum to the account total within 2%, stop and say so.
-2. Aggregate to full weeks (Monday to Sunday) to remove day-of-week noise. Drop the most recent 7 days if conversions are still arriving (conversion lag); state that you did.
-3. Fit conversions = a x spend^b on the weekly points by least squares on logs. Report a, b and R squared. b must be between 0.3 and 1.0; outside that range, or R squared under 0.5, label the model low confidence.
-4. For each scenario (75%, 100%, 125%, 150%, 200% of current weekly spend) compute weekly conversions, average CPA, average ROAS and marginal CPA (average CPA divided by b). Label any scenario above 1.25x the highest observed weekly spend as extrapolated.
-5. Find the break point: the spend where marginal CPA crosses target CPA, or marginal ROAS falls below target ROAS (or below 1 / gross margin for break-even).
-6. Headroom checks. Google: if impression share lost to budget is under 10%, budget is not the constraint and higher scenarios will not buy volume. Meta: if frequency over 7 days is above 3.0 in prospecting, flag audience saturation for scenarios above 100%.
-7. Rollout: never recommend a single jump above 30%. Increase in 20-30% steps every 3-4 days and avoid 50%+ changes, which reset learning.
+## Passos
+1. Repita o período, o número de linhas, o gasto total, o total de conversões e o valor de conversão. Se a soma das linhas de campanha divergir do total da conta em mais de 2%, pare e diga isso.
+2. Agregue em semanas completas (segunda a domingo) para remover o ruído do dia da semana. Descarte os 7 dias mais recentes se ainda estiverem chegando conversões (atraso de conversão); informe que fez isso.
+3. Ajuste conversões = a x gasto^b sobre os pontos semanais por mínimos quadrados em logaritmos. Informe a, b e o R quadrado. b deve ficar entre 0,3 e 1,0; fora dessa faixa, ou com R quadrado abaixo de 0,5, rotule o modelo como baixa confiança.
+4. Para cada cenário (75%, 100%, 125%, 150%, 200% do gasto semanal atual), calcule as conversões semanais, o CPA médio, o ROAS médio e o CPA marginal (CPA médio dividido por b). Rotule como extrapolado qualquer cenário acima de 1,25x o maior gasto semanal observado.
+5. Encontre o ponto de ruptura: o gasto em que o CPA marginal ultrapassa o CPA desejado, ou em que o ROAS marginal cai abaixo do ROAS desejado (ou abaixo de 1 / margem bruta para o ponto de equilíbrio).
+6. Verificações de margem de crescimento. Google: se a parcela de impressões perdida por orçamento estiver abaixo de 10%, o orçamento não é a restrição e cenários maiores não vão comprar volume. Meta: se a frequência em 7 dias estiver acima de 3,0 em prospecção, sinalize saturação de público para os cenários acima de 100%.
+7. Implantação: nunca recomende um salto único acima de 30%. Aumente em passos de 20-30% a cada 3-4 dias e evite mudanças de 50%+, que reiniciam o aprendizado.
 
-## Output
-Table 1, sorted by scenario ascending:
-scenario | weekly spend | conversions | average CPA | marginal CPA | ROAS | marginal ROAS | label (fitted, extrapolated, low confidence)
-Table 2: break point spend, current spend, gap in dollars per week.
-Verdict for the channel, one of: raise, hold, cut, test first.
-Then a 4-sentence summary: the weekly dollar gap between current spend and the break point first, then the recommended scenario, then the headroom constraint, then the rollout schedule.
+## Saída
+Tabela 1, ordenada por cenário crescente:
+cenário | gasto semanal | conversões | CPA médio | CPA marginal | ROAS | ROAS marginal | rótulo (ajustado, extrapolado, baixa confiança)
+Tabela 2: gasto no ponto de ruptura, gasto atual, diferença em dólares por semana.
+Veredito para o canal, um destes: aumentar, manter, cortar, testar primeiro.
+Em seguida, um resumo de 4 frases: primeiro a diferença semanal em dólares entre o gasto atual e o ponto de ruptura, depois o cenário recomendado, depois a restrição de margem de crescimento, depois o cronograma de implantação.

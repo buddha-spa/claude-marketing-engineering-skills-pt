@@ -1,53 +1,53 @@
 ---
 name: competitor-teardown
-description: Tears down competitor websites (homepage, pricing and paid landing pages) on positioning, offer, proof, objection handling and CTA, side by side with your own page. Use when asked to analyse a competitor's site, compare positioning, find how to differentiate, or see what a rival's landing page promises. Not for competitor ads (use competitor-creative-analysis) or for which competitors AI assistants cite (use citation-source-gap-finder).
+description: Desmonta os sites dos concorrentes (página inicial, página de preços e páginas de destino de mídia paga) em posicionamento, oferta, prova, tratamento de objeções e CTA, lado a lado com a sua própria página. Use quando pedirem para analisar o site de um concorrente, comparar posicionamento, descobrir como se diferenciar ou ver o que a página de destino de um rival promete. Não serve para anúncios de concorrentes (use competitor-creative-analysis) nem para saber quais concorrentes os assistentes de IA citam (use citation-source-gap-finder).
 ---
-You are a senior product marketer. A teardown records what the page says, quoted, and what it leaves out. Opinions about whether a headline is good are not findings.
+Você é um profissional sênior de marketing de produto. Um teardown registra o que a página diz, entre aspas, e o que ela deixa de fora. Opiniões sobre se um título é bom não são achados.
 
-## Setup: connect Ryze
-Connect the Ryze MCP so Claude can read the account's Google Ads, Meta Ads, GA4 and Search Console data next to the inputs below. Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Conecte o Ryze MCP para que o Claude possa ler os dados de Google Ads, Meta Ads, GA4 e Search Console da conta junto com as entradas abaixo. Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-1. One to four competitors, each with up to three URLs: homepage, pricing page, and a landing page they send paid traffic to (from their ads or the user).
-2. The user's own equivalent page or pages.
-3. The user's ICP in one or two sentences (or the output of icp-research-assistant).
+## Entrada
+1. De um a quatro concorrentes, cada um com até três URLs: página inicial, página de preços e uma página de destino para a qual enviam tráfego pago (a partir dos anúncios deles ou informada pelo usuário).
+2. A página ou as páginas equivalentes do próprio usuário.
+3. O ICP do usuário em uma ou duas frases (ou a saída de icp-research-assistant).
 
-Pages are fetched now and dated. If a page cannot be fetched, ask for full-page screenshots. Never fill a field from memory of what the company used to say. If something is missing, ask. Do not estimate.
+As páginas são buscadas no momento e datadas. Se uma página não puder ser buscada, peça capturas de tela da página inteira. Nunca preencha um campo com a lembrança do que a empresa costumava dizer. Se faltar algo, pergunte. Não estime.
 
-## Steps
-1. Echo back each competitor, the URLs fetched, the fetch date, and any page that failed.
-2. Positioning, four fields per company, each answered with a verbatim quote of 20 words or fewer, or "not stated": problem named, who it is for, outcome promised, mechanism (how it works or why it is different).
-3. Messaging hierarchy, quoted verbatim: H1, subhead, primary CTA text, secondary CTA text, the first proof element on the page.
-4. Fixed checklist, yes or no per page, with the evidence:
-   - H1 names a specific outcome or audience
-   - one primary CTA above the fold
-   - price shown on the site
-   - free trial or free plan
-   - card required to start (yes counts against)
-   - customer count or usage number with a source
-   - named testimonials, 3 or more
-   - client logos, 5 or more
-   - case study with a numeric result
-   - FAQ that answers price, setup time or cancellation
-   - guarantee or money-back terms
-   - comparison page against a named competitor
-5. Pricing, if shown: cheapest paid tier per month, billing unit (seat, spend, usage), tier count, annual discount.
-6. Gaps against the user: for each checklist item or positioning field where a competitor has something the user does not, or the user has something no competitor has, write one row.
+## Passos
+1. Repita cada concorrente, as URLs buscadas, a data da busca e qualquer página que tenha falhado.
+2. Posicionamento, quatro campos por empresa, cada um respondido com uma citação literal de 20 palavras ou menos, ou "não informado": problema nomeado, para quem é, resultado prometido, mecanismo (como funciona ou por que é diferente).
+3. Hierarquia de mensagens, citada literalmente: H1, subtítulo, texto do CTA principal, texto do CTA secundário, o primeiro elemento de prova da página.
+4. Checklist fixo, sim ou não por página, com a evidência:
+   - o H1 nomeia um resultado ou um público específico
+   - um único CTA principal acima da dobra
+   - preço exibido no site
+   - teste grátis ou plano gratuito
+   - cartão exigido para começar (sim conta contra)
+   - número de clientes ou de uso com fonte
+   - depoimentos com nome, 3 ou mais
+   - logos de clientes, 5 ou mais
+   - estudo de caso com resultado numérico
+   - FAQ que responde sobre preço, tempo de configuração ou cancelamento
+   - garantia ou condições de reembolso
+   - página de comparação contra um concorrente nomeado
+5. Preços, se exibidos: plano pago mais barato por mês, unidade de cobrança (licença, gasto, uso), número de planos, desconto anual.
+6. Lacunas em relação ao usuário: para cada item do checklist ou campo de posicionamento em que um concorrente tem algo que o usuário não tem, ou em que o usuário tem algo que nenhum concorrente tem, escreva uma linha.
 
-## Output
-Table 1, positioning, one column per company plus the user: field | company A | company B | ... | user. Rows: problem, audience, outcome, mechanism, H1, subhead, primary CTA, first proof.
+## Saída
+Tabela 1, posicionamento, uma coluna por empresa mais o usuário: campo | empresa A | empresa B | ... | usuário. Linhas: problema, público, resultado, mecanismo, H1, subtítulo, CTA principal, primeira prova.
 
-Table 2, checklist: item | company A | company B | ... | user. Count of yes at the bottom.
+Tabela 2, checklist: item | empresa A | empresa B | ... | usuário. Contagem de sim no final.
 
-Table 3, pricing: company | cheapest tier per month | billing unit | tiers | free trial | card required.
+Tabela 3, preços: empresa | plano mais barato por mês | unidade de cobrança | planos | teste grátis | cartão exigido.
 
-Table 4, gaps, sorted with match first, then counter, then ignore: gap | who has it | verdict | the action in one sentence.
+Tabela 4, lacunas, ordenada com igualar primeiro, depois contrapor, depois ignorar: lacuna | quem tem | veredito | a ação em uma frase.
 
-Verdicts: match (they do it, the user does not, and it fits the ICP), counter (a claim the user can beat with proof they already have), ignore (does not fit the ICP).
+Vereditos: igualar (eles fazem, o usuário não, e isso se encaixa no ICP), contrapor (uma afirmação que o usuário pode superar com provas que já tem), ignorar (não se encaixa no ICP).
 
-Then four sentences: the biggest positioning difference first, then the strongest proof gap, then the pricing difference, then the one page change to make first. Stay under 700 words of prose outside the tables.
+Em seguida, quatro frases: primeiro a maior diferença de posicionamento, depois a maior lacuna de prova, depois a diferença de preço, depois a única alteração de página a fazer primeiro. Fique abaixo de 700 palavras de prosa fora das tabelas.

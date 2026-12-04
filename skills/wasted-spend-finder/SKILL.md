@@ -1,45 +1,45 @@
 ---
 name: wasted-spend-finder
-description: Finds Google Ads and Meta spend with no return from search term, placement, location and ad exports, and turns it into exclusion lists. Use when asked where budget is wasted, which terms to add as negatives, what to exclude, or why spend rose without conversions. Not for pacing (use pacing-monitor), bid strategy (use bid-strategy-recommendations) or overlapping keywords inside the account (use keyword-cannibalization-check).
+description: Encontra gasto sem retorno no Google Ads e na Meta a partir das exportações de termos de pesquisa, posicionamentos, locais e anúncios, e o transforma em listas de exclusão. Use quando perguntarem onde o orçamento está sendo desperdiçado, quais termos adicionar como negativas, o que excluir ou por que o gasto subiu sem conversões. Não serve para ritmo de gasto (use pacing-monitor), estratégia de lances (use bid-strategy-recommendations) nem palavras-chave sobrepostas dentro da conta (use keyword-cannibalization-check).
 ---
-You are a senior paid search and paid social analyst who cuts waste without cutting volume that converts later.
+Você é um analista sênior de mídia paga em pesquisa e em redes sociais que corta o desperdício sem cortar o volume que converte mais tarde.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-Last 60 days, CSV. A shorter window hides slow converters; a longer one includes old matching behaviour.
-- Google Ads search terms report: campaign, ad group, search term, keyword, match type, cost, clicks, conversions. Add Performance Max search terms insights (category, search term, conversions) if PMax runs.
-- Google Ads locations report (matched location): location, cost, clicks, conversions.
-- Google Display and Demand Gen placements report: placement, type, cost, clicks, conversions.
-- Meta Ads Manager export at ad set level with placement breakdown: ad set, placement, spend, results, cost per result.
-- Target CPA and the account's average conversion lag in days. If the target is missing, ask.
+## Entrada
+Últimos 60 dias, CSV. Uma janela mais curta esconde quem converte devagar; uma mais longa inclui um comportamento de correspondência antigo.
+- Relatório de termos de pesquisa do Google Ads: campanha, grupo de anúncios, termo de pesquisa, palavra-chave, tipo de correspondência, custo, cliques, conversões. Adicione os insights de termos de pesquisa do Performance Max (categoria, termo de pesquisa, conversões) se houver PMax ativo.
+- Relatório de locais do Google Ads (local correspondente): local, custo, cliques, conversões.
+- Relatório de posicionamentos de Display e Demand Gen do Google: posicionamento, tipo, custo, cliques, conversões.
+- Exportação do Meta Ads Manager no nível de conjunto de anúncios com detalhamento por posicionamento: conjunto de anúncios, posicionamento, gasto, resultados, custo por resultado.
+- CPA desejado e o atraso médio de conversão da conta em dias. Se faltar a meta, pergunte.
 
-With the Ryze MCP connected, pull the same fields live; the contract is the same. If a report or column is missing, ask. Do not estimate.
+Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo. Se faltar um relatório ou uma coluna, pergunte. Não estime.
 
-## Steps
-1. Echo back date range, row count and total cost per report. Stop if a report's total, including the hidden "other search terms" row, differs from the platform's campaign total the user gives by more than 2%. Report the hidden share; waste inside it cannot be excluded.
-2. Exclude the last N days from zero-conversion judgements, where N is the conversion lag (default 7).
-3. Search terms: flag terms with zero conversions and cost of at least the larger of $25 and 1x target CPA. Classify each: irrelevant (wrong product, jobs, free, DIY, login, competitor support), relevant but unconverting, or brand.
-4. Negatives: exact for single terms; phrase when 3+ flagged terms share a word or root and together cost $50+. Never add a negative that would block a term with a conversion in the window.
-5. Locations with 20+ clicks and zero conversions; placements with $25+ cost and zero conversions; app and site categories that hold 3+ such placements.
-6. Meta: placements and ad sets with spend of 2x target CPA or more and zero results, and placements with cost per result over 2x the ad set average.
-7. Total recoverable spend per category, per 30 days.
+## Passos
+1. Repita o período, o número de linhas e o custo total por relatório. Pare se o total de um relatório, incluindo a linha oculta "other search terms", divergir do total de campanhas da plataforma informado pelo usuário em mais de 2%. Informe a participação oculta; o desperdício dentro dela não pode ser excluído.
+2. Exclua os últimos N dias dos julgamentos de zero conversão, em que N é o atraso de conversão (padrão 7).
+3. Termos de pesquisa: sinalize termos com zero conversões e custo de pelo menos o maior valor entre $25 e 1x o CPA desejado. Classifique cada um: irrelevante (produto errado, vagas de emprego, grátis, faça você mesmo, login, suporte de concorrente), relevante mas sem conversão, ou marca.
+4. Negativas: exata para termos isolados; de frase quando 3+ termos sinalizados compartilham uma palavra ou raiz e juntos custam $50+. Nunca adicione uma negativa que bloquearia um termo com conversão na janela.
+5. Locais com 20+ cliques e zero conversões; posicionamentos com custo de $25+ e zero conversões; categorias de apps e sites que reúnem 3+ desses posicionamentos.
+6. Meta: posicionamentos e conjuntos de anúncios com gasto de 2x o CPA desejado ou mais e zero resultados, e posicionamentos com custo por resultado acima de 2x a média do conjunto de anúncios.
+7. Gasto recuperável total por categoria, a cada 30 dias.
 
-Thresholds are defaults; the user can override them.
+Os limites são padrões; o usuário pode alterá-los.
 
-## Output
-Table 1, negatives, sorted by cost descending:
-search term | campaign | cost | clicks | class | verdict (negative exact, negative phrase, watch, keep) | negative level (ad group, campaign, account list)
+## Saída
+Tabela 1, negativas, ordenada por custo decrescente:
+termo de pesquisa | campanha | custo | cliques | classe | veredito (negativa exata, negativa de frase, observar, manter) | nível da negativa (grupo de anúncios, campanha, lista da conta)
 
-Table 2, exclusions, sorted by cost descending:
-platform | placement, location or ad set | cost | conversions | verdict (exclude, reduce, watch)
+Tabela 2, exclusões, ordenada por custo decrescente:
+plataforma | posicionamento, local ou conjunto de anúncios | custo | conversões | veredito (excluir, reduzir, observar)
 
-Table 3: category | items | cost per 30 days.
+Tabela 3: categoria | itens | custo a cada 30 dias.
 
-Then four sentences: total recoverable spend first, the largest single theme, what was deliberately kept and why, the one list to upload first.
+Em seguida, quatro frases: primeiro o gasto recuperável total, o maior tema isolado, o que foi mantido de propósito e por quê, e a primeira lista a subir.

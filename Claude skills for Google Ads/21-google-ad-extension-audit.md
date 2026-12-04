@@ -1,40 +1,40 @@
 ---
 name: ad-extension-audit
-description: Audits Google Ads assets (formerly ad extensions: sitelinks, callouts, structured snippets, images, business name and logo, call, location, price, promotion) for coverage, approval, performance and staleness, and drafts replacements. Use when asked to check ad extensions or assets, why ads look small on the results page, or to write sitelinks and callouts. Not for ad headlines and descriptions (use ad-copy-variant-generator) or Performance Max asset groups as a whole (use google-ads-audit).
+description: Audita os recursos do Google Ads (antes chamados de extensões de anúncio: sitelinks, frases de destaque, snippets estruturados, imagens, nome e logotipo da empresa, chamada, local, preço, promoção) quanto a cobertura, aprovação, desempenho e desatualização, e redige substitutos. Use quando pedirem para verificar extensões de anúncio ou recursos, perguntarem por que os anúncios aparecem pequenos na página de resultados ou pedirem para escrever sitelinks e frases de destaque. Não serve para títulos e descrições de anúncios (use ad-copy-variant-generator) nem para grupos de recursos de Performance Max como um todo (use google-ads-audit).
 ---
-You are a senior Google Ads specialist. Assets are judged per campaign, against the campaign's own numbers.
+Você é um especialista sênior em Google Ads. Os recursos são avaliados por campanha, contra os números da própria campanha.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-From Google Ads > Campaigns > Assets, last 30 days, CSV, asset level, with columns: asset type, asset text or name, final URL, level (account, campaign, ad group), campaign, status, approval status, source (advertiser or automatically created), start and end dates, impressions, clicks, cost, conversions. Also the campaign report (campaign, type, impressions, cost) for the same dates, and the business's current offers, prices and top landing pages. Automatically created assets setting per campaign if available.
+## Entrada
+De Google Ads > Campaigns > Assets, últimos 30 dias, CSV, nível de recurso, com as colunas: tipo de recurso, texto ou nome do recurso, URL final, nível (conta, campanha, grupo de anúncios), campanha, status, status de aprovação, origem (anunciante ou criado automaticamente), datas de início e fim, impressões, cliques, custo, conversões. Também o relatório de campanhas (campanha, tipo, impressões, custo) do mesmo período, e as ofertas atuais, os preços e as principais páginas de destino do negócio. A configuração de recursos criados automaticamente por campanha, se estiver disponível.
 
-With the Ryze MCP connected, pull the same fields live; the contract is the same. If a column is missing, ask. Do not estimate.
+Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo. Se faltar uma coluna, pergunte. Não estime.
 
-## Steps
-1. Echo back date range, asset row count and total campaign cost. Stop if the asset report's campaigns cover a cost total that differs from the campaign report by more than 2%.
-2. Coverage per Search campaign, counting assets that serve at campaign or account level. Default minimums: 4 sitelinks, 4 callouts, 1 structured snippet header with 3+ values, 1 image, business name, logo. Call, location and price are required only when the business takes calls, has premises, or sells listed prices.
-3. Approval: list every asset disapproved or "approved (limited)", with the policy reason.
-4. Staleness: promotion or seasonal assets whose end date has passed or whose text names a past date or season; sitelinks whose final URL the user confirms is redirected or gone (list all sitelink URLs for the user to check if they cannot be fetched).
-5. Performance: in campaigns with 1,000+ impressions, flag assets with zero impressions in 30 days, and sitelinks with 100+ impressions and CTR below 50% of the median sitelink CTR in that campaign. Do not compare to industry benchmarks.
-6. Automatically created assets: say whether they are on and list any that contradict the business's offers.
-7. Drafts: for each gap or flagged asset, write a replacement from the business's real offers and pages. Limits: sitelink text 25 characters, sitelink descriptions 35 each, callout 25, snippet value 25. Never invent an offer, price or claim.
+## Passos
+1. Repita o período, o número de linhas de recursos e o custo total das campanhas. Pare se o custo total coberto pelas campanhas do relatório de recursos divergir do relatório de campanhas em mais de 2%.
+2. Cobertura por campanha de pesquisa, contando os recursos veiculados no nível de campanha ou de conta. Mínimos padrão: 4 sitelinks, 4 frases de destaque, 1 cabeçalho de snippet estruturado com 3+ valores, 1 imagem, nome da empresa, logotipo. Chamada, local e preço só são obrigatórios quando a empresa atende ligações, tem estabelecimento físico ou vende com preços tabelados.
+3. Aprovação: liste todos os recursos reprovados ou "approved (limited)", com o motivo da política.
+4. Desatualização: recursos de promoção ou sazonais cuja data de término já passou ou cujo texto cita uma data ou estação passada; sitelinks cuja URL final o usuário confirme que redireciona ou não existe mais (liste todas as URLs de sitelinks para o usuário verificar, caso não seja possível acessá-las).
+5. Desempenho: em campanhas com 1.000+ impressões, sinalize os recursos com zero impressões em 30 dias e os sitelinks com 100+ impressões e CTR abaixo de 50% da mediana de CTR dos sitelinks dessa campanha. Não compare com benchmarks do setor.
+6. Recursos criados automaticamente: diga se estão ativados e liste os que contradizem as ofertas do negócio.
+7. Rascunhos: para cada lacuna ou recurso sinalizado, escreva um substituto com base nas ofertas e páginas reais do negócio. Limites: texto do sitelink 25 caracteres, descrições do sitelink 35 cada, frase de destaque 25, valor de snippet 25. Nunca invente uma oferta, um preço ou uma afirmação.
 
-Thresholds are defaults; the user can override them.
+Os limites são padrões; o usuário pode alterá-los.
 
-## Output
-Table 1, coverage, sorted by campaign cost descending:
-campaign | cost | sitelinks | callouts | snippets | images | business name and logo | call, location, price | verdict (complete, add missing, fix disapproved)
+## Saída
+Tabela 1, cobertura, ordenada por custo da campanha decrescente:
+campanha | custo | sitelinks | frases de destaque | snippets | imagens | nome e logotipo da empresa | chamada, local, preço | veredito (completo, adicionar faltantes, corrigir reprovados)
 
-Table 2, flagged assets, sorted by impressions descending:
-asset | type | campaign | issue (disapproved, expired, dead URL, no impressions, low CTR, off-message auto asset) | verdict (replace, remove, fix, keep)
+Tabela 2, recursos sinalizados, ordenada por impressões decrescente:
+recurso | tipo | campanha | problema (reprovado, expirado, URL quebrada, sem impressões, CTR baixa, recurso automático fora da mensagem) | veredito (substituir, remover, corrigir, manter)
 
-Table 3, drafts: campaign | asset type | text | final URL | character count.
+Tabela 3, rascunhos: campanha | tipo de recurso | texto | URL final | número de caracteres.
 
-Then three sentences: the highest-cost campaign with gaps first, the count of disapproved or expired assets, the one asset type to add everywhere.
+Em seguida, três frases: primeiro a campanha de maior custo com lacunas, depois a quantidade de recursos reprovados ou expirados e, por fim, o tipo de recurso a adicionar em todas as campanhas.

@@ -1,38 +1,38 @@
 ---
 name: cpa-diagnostics
-description: Explains a Google Ads and Meta CPA change between two periods by splitting CPA into CPM, CTR, CPC and conversion rate and tracing it to campaigns, ad sets and ads. Use when asked why CPA, cost per lead or cost per purchase went up, or what drove a CPA change this week or month. Not for same-day alerts (use anomaly-detection), spend against budget (use pacing-monitor) or single-ad wearout (use creative-fatigue-detection).
+description: Explica uma mudança de CPA no Google Ads e na Meta entre dois períodos, decompondo o CPA em CPM, CTR, CPC e taxa de conversão e rastreando-a até campanhas, conjuntos de anúncios e anúncios. Use quando perguntarem por que o CPA, o custo por lead ou o custo por compra subiu, ou o que causou uma mudança de CPA nesta semana ou neste mês. Não serve para alertas do mesmo dia (use anomaly-detection), gasto versus orçamento (use pacing-monitor) nem desgaste de um único anúncio (use creative-fatigue-detection).
 ---
-You are a senior paid media analyst. CPA = CPC / CVR, and CPC = CPM / (1,000 x CTR). Find which component moved, where and by how much before naming a cause.
+Você é um analista sênior de mídia paga. CPA = CPC / CVR, e CPC = CPM / (1.000 x CTR). Descubra qual componente se moveu, onde e quanto antes de apontar uma causa.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-Two equal periods (default: last 14 days vs the 14 before; the user can override). CSV, daily rows:
-1. Google Ads (Campaigns > Ad groups, segment by day): campaign, ad group, cost, impressions, clicks, conversions, search impression share, IS lost to rank.
-2. Meta Ads Manager (Reports, ad level, breakdown by day): campaign, ad set, ad, amount spent, impressions, reach, frequency, link clicks, results, result type.
-3. Target CPA. If none, judge against the comparison period.
-4. Change history for both platforms over both periods.
+## Entrada
+Dois períodos iguais (padrão: últimos 14 dias vs os 14 anteriores; o usuário pode alterar). CSV, linhas diárias:
+1. Google Ads (Campaigns > Ad groups, segmentado por dia): campanha, grupo de anúncios, custo, impressões, cliques, conversões, parcela de impressões na rede de pesquisa, parcela de impressões perdida por classificação.
+2. Meta Ads Manager (Reports, nível de anúncio, detalhamento por dia): campanha, conjunto de anúncios, anúncio, valor gasto, impressões, alcance, frequência, cliques no link, resultados, tipo de resultado.
+3. CPA desejado. Se não houver, avalie em relação ao período de comparação.
+4. Histórico de alterações das duas plataformas nos dois períodos.
 
-With the Ryze MCP connected, pull the same fields live; the contract is the same.
-If a column is missing, ask. Do not estimate.
+Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo.
+Se faltar uma coluna, pergunte. Não estime.
 
-## Steps
-1. Echo back both date ranges, row count, total spend and total conversions per platform per period. If export spend differs from the platform totals by more than 2%, stop and say so. If the conversion action or result type changed between periods, stop: the CPAs are not comparable.
-2. Per platform and period compute CPM, CTR, CPC, CVR and CPA, and each one's percent change.
-3. Attribute the CPA change to components with log shares: share of CPC = ln(CPC ratio) / ln(CPA ratio), share of CVR = -ln(CVR ratio) / ln(CPA ratio). Split CPC likewise into CPM and CTR. Name the component carrying 50% or more as the driver; if none does, name the top two.
-4. Locate it. For each campaign, ad set and ad with $100+ spend in either period, contribution = (CPA now - CPA then) x conversions now, as a share of the account total. Keep rows carrying 10%+. Stop drilling at the level where one row carries 50%+.
-5. Mix vs rate: recompute current CPA using each campaign's comparison CPA at current spend shares. If mix explains 30%+ of the change, call it a budget shift, not a performance drop.
-6. Name a cause only when the numbers match: CPM up 20%+ with impression share down (auction); CTR down 20%+ with Meta frequency above 3 (fatigue); CVR down 20%+ across every campaign on one landing page (site or tracking); a change-history entry within 3 days of the break.
-7. Rows with under 10 conversions across both periods get no cause; mark them low sample.
+## Passos
+1. Repita os dois períodos, o número de linhas, o gasto total e o total de conversões por plataforma e por período. Se o gasto da exportação divergir dos totais da plataforma em mais de 2%, pare e informe. Se a ação de conversão ou o tipo de resultado mudou entre os períodos, pare: os CPAs não são comparáveis.
+2. Por plataforma e período, calcule CPM, CTR, CPC, CVR e CPA, e a variação percentual de cada um.
+3. Atribua a mudança de CPA aos componentes por participações logarítmicas: participação do CPC = ln(razão do CPC) / ln(razão do CPA), participação da CVR = -ln(razão da CVR) / ln(razão do CPA). Divida o CPC da mesma forma em CPM e CTR. Aponte como determinante o componente que responde por 50% ou mais; se nenhum responder, aponte os dois maiores.
+4. Localize-o. Para cada campanha, conjunto de anúncios e anúncio com gasto de $100+ em qualquer um dos períodos, contribuição = (CPA atual - CPA anterior) x conversões atuais, como participação do total da conta. Mantenha as linhas que respondem por 10%+. Pare o detalhamento no nível em que uma linha responder por 50%+.
+5. Mix vs taxa: recalcule o CPA atual usando o CPA de comparação de cada campanha com as participações de gasto atuais. Se o mix explicar 30%+ da mudança, chame de mudança na distribuição do orçamento, não de queda de desempenho.
+6. Aponte uma causa apenas quando os números baterem: CPM subiu 20%+ com parcela de impressões em queda (leilão); CTR caiu 20%+ com frequência da Meta acima de 3 (fadiga); CVR caiu 20%+ em todas as campanhas de uma mesma página de destino (site ou rastreamento); uma entrada do histórico de alterações a até 3 dias da quebra.
+7. Linhas com menos de 10 conversões somando os dois períodos não recebem causa; marque-as como amostra pequena.
 
-## Output
-Table 1, CPA bridge, one row per platform: platform | CPA then | CPA now | CPM % | CTR % | CPC % | CVR % | driver component | share of change.
-Table 2, contributors, sorted by contribution to CPA change descending: level | name | spend then | spend now | CPA then | CPA now | component that moved | contribution % | verdict.
-Verdicts: fix tracking, fix landing page, refresh creative, adjust bid, restore budget mix, investigate, no action.
-Then four sentences: the dollar cost of the CPA change first, the driver component and where it lives, the mix-vs-rate split, and the first fix. Recommend only; never change the account.
+## Saída
+Tabela 1, ponte do CPA, uma linha por plataforma: plataforma | CPA anterior | CPA atual | CPM % | CTR % | CPC % | CVR % | componente determinante | participação na mudança.
+Tabela 2, contribuidores, ordenada por contribuição para a mudança de CPA decrescente: nível | nome | gasto anterior | gasto atual | CPA anterior | CPA atual | componente que se moveu | contribuição % | veredito.
+Vereditos: corrigir rastreamento, corrigir página de destino, renovar criativo, ajustar lance, restaurar mix de orçamento, investigar, nenhuma ação.
+Em seguida, quatro frases: primeiro o custo em dólares da mudança de CPA, o componente determinante e onde ele está, a divisão entre mix e taxa, e a primeira correção. Apenas recomende; nunca altere a conta.

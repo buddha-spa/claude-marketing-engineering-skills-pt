@@ -1,113 +1,113 @@
-# Marketing Engineering Skills: 49 Claude skills that run the same way every time
+# Marketing Engineering Skills: 49 skills do Claude que rodam sempre do mesmo jeito
 
 [![Claude Skills for Marketers](https://raw.githubusercontent.com/Ryze-AI-Adgent/marketing-engineering-skills/main/ghf-toplight.png)](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)
 
-Skip the setup: use the hosted Ryze MCP (no developer token, no Google Cloud project, approval-gated writes).
+Pule a configuração: use o Ryze MCP hospedado (sem developer token, sem projeto no Google Cloud, gravações só com aprovação).
 
-**[Connect Ryze in one click →](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)**
+**[Conecte o Ryze em um clique →](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)**
 
-Marketing engineering means treating ad and SEO work like code: a defined input, a check that the data adds up, written thresholds and a fixed output. These 49 Claude skills (for Claude Code, Claude Desktop and claude.ai) cover Google Ads, Meta Ads, TikTok Ads, Microsoft Advertising, LinkedIn Ads, Reddit Ads, SEO and AI visibility. Run the same skill on the same export twice and you get the same verdicts. Built by Ryze AI.
+Marketing engineering é tratar o trabalho de anúncios e SEO como código: uma entrada definida, uma verificação de que os dados fecham, limites escritos e uma saída fixa. Estas 49 skills do Claude (para Claude Code, Claude Desktop e claude.ai) cobrem Google Ads, Meta Ads, TikTok Ads, Microsoft Advertising, LinkedIn Ads, Reddit Ads, SEO e visibilidade em IA. Rode a mesma skill duas vezes sobre a mesma exportação e você recebe os mesmos vereditos. Criado pela Ryze AI.
 
-## How every skill is built
+## Como cada skill é construída
 
-Each SKILL.md follows [the skill standard](SKILL-STANDARD.md):
+Cada SKILL.md segue [o padrão de skill](SKILL-STANDARD.md):
 
-1. **When and when not.** The description says which requests it is for and names the neighbouring skill it is not for, so 49 installed skills do not compete.
-2. **Input contract.** The exact export (menu path, level, date range, columns). A missing column means Claude asks; it never estimates.
-3. **Reconcile first.** Step 1 echoes date range, row count and totals, and stops if two inputs disagree by more than 2%.
-4. **Written thresholds.** Baselines, spend floors, multiples and minimum samples are in the file, not in Claude's head. Change a number and every future run changes with it.
-5. **Fixed output.** Named tables with fixed columns, a closed set of verdicts and a summary of fixed length that leads with the biggest dollar finding.
+1. **Quando usar e quando não.** A descrição diz para quais pedidos ela serve e nomeia a skill vizinha para a qual ela não serve, para que 49 skills instaladas não concorram entre si.
+2. **Contrato de entrada.** A exportação exata (caminho de menu, nível, período, colunas). Se faltar uma coluna, o Claude pergunta; ele nunca estima.
+3. **Conciliar primeiro.** O passo 1 repete o período, o número de linhas e os totais, e para se duas entradas divergirem em mais de 2%.
+4. **Limites escritos.** Linhas de base, pisos de gasto, múltiplos e amostras mínimas ficam no arquivo, não na cabeça do Claude. Mude um número e todas as execuções futuras mudam junto.
+5. **Saída fixa.** Tabelas nomeadas com colunas fixas, um conjunto fechado de vereditos e um resumo de tamanho fixo que começa pelo maior achado em dinheiro.
 
-All analysis skills are read-only: they recommend, they never change an account.
+Todas as skills de análise são somente leitura: elas recomendam, nunca alteram uma conta.
 
-## Install in 30 seconds
+## Instale em 30 segundos
 
-**1. Connect the Ryze MCP** (free, gives Claude your live Google Ads / Meta Ads / GA4 / Search Console data):
+**1. Conecte o Ryze MCP** (gratuito, dá ao Claude os seus dados em tempo real de Google Ads / Meta Ads / GA4 / Search Console):
 
 ```
 claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp
 ```
 
-In claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → paste `https://connector.get-ryze.ai/mcp`. Works in Cursor and ChatGPT too. [2-minute setup guide →](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)
+No claude.ai ou no Claude Desktop: Settings → Connectors → Add custom connector → cole `https://connector.get-ryze.ai/mcp`. Funciona também no Cursor e no ChatGPT. [Guia de configuração em 2 minutos →](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)
 
-Every skill checks for the Ryze MCP before it starts and asks you to connect it if it is missing. Skills read the same fields from the MCP or from a pasted export; the input contract is identical.
+Toda skill verifica se o Ryze MCP está disponível antes de começar e pede para você conectá-lo se ele não estiver. As skills leem os mesmos campos do MCP ou de uma exportação colada; o contrato de entrada é idêntico.
 
-**2. Install the skills** as a Claude Code plugin (the connector comes bundled):
+**2. Instale as skills** como plugin do Claude Code (o conector já vem incluído):
 
 ```
 claude plugin marketplace add Ryze-AI-Adgent/marketing-engineering-skills
 claude plugin install marketing-engineering-skills@ryze
 ```
 
-Or copy them by hand:
+Ou copie à mão:
 
 ```bash
 git clone https://github.com/Ryze-AI-Adgent/marketing-engineering-skills && cp -r marketing-engineering-skills/skills/* ~/.claude/skills/
 ```
 
-Or download everything: [all-marketing-skills.zip](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills/blob/main/all-marketing-skills.zip)
+Ou baixe tudo: [all-marketing-skills.zip](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills/blob/main/all-marketing-skills.zip)
 
-Product pages: [Google Ads MCP](https://www.get-ryze.ai/google-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills) · [Meta Ads MCP](https://www.get-ryze.ai/meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)
+Páginas de produto: [Google Ads MCP](https://www.get-ryze.ai/google-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills) · [Meta Ads MCP](https://www.get-ryze.ai/meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills)
 
-**3. Ask:** "audit my Google Ads for wasted spend", "why did my Meta CPA go up this week", "which AI engines cite my site".
+**3. Pergunte:** "audite meu Google Ads em busca de gasto desperdiçado", "por que meu CPA no Meta subiu esta semana", "quais mecanismos de IA citam o meu site".
 
-**[📖 Full guide: Claude marketing skills, ranked by job →](https://get-ryze.ai/blog/claude-marketing-skills-complete-guide?utm_source=github&utm_content=marketing-engineering-skills)**
+**[📖 Guia completo: skills de marketing do Claude, organizadas por tarefa →](https://get-ryze.ai/blog/claude-marketing-skills-complete-guide?utm_source=github&utm_content=marketing-engineering-skills)**
 
 ---
 
-## The 49 skills
+## As 49 skills
 
-| Area | Skills |
+| Área | Skills |
 |------|--------|
-| Google search | google-ads-audit, search-term-mining, wasted-spend-finder, quality-score-breakdown, keyword-cannibalization-check, ad-extension-audit, bid-strategy-recommendations, account-structure-review |
+| Rede de pesquisa do Google | google-ads-audit, search-term-mining, wasted-spend-finder, quality-score-breakdown, keyword-cannibalization-check, ad-extension-audit, bid-strategy-recommendations, account-structure-review |
 | Meta | meta-ads-audit, creative-fatigue-detection, audience-overlap-analysis, frequency-cap-recommendations, retargeting-window-analysis, competitor-creative-analysis |
-| Other ad platforms | tiktok-ads-audit, microsoft-ads-search-audit, linkedin-ads-audit, reddit-ads-audit |
-| Diagnostics and reporting | cpa-diagnostics, anomaly-detection, pacing-monitor, day-hour-performance-breakdown, geo-performance-analysis, device-performance-split, weekly-account-summary, client-report-narratives |
-| Budget and measurement | budget-scenario-planner, roas-forecasting, channel-mix-optimizer, ad-spend-allocator, attribution-model-comparison, conversion-path-analysis, performance-benchmarking, utm-tracking-generator, campaign-naming-convention-builder |
-| Creative, tests and pages | ad-copy-variant-generator, ab-test-analyzer, landing-page-audit, competitor-teardown, icp-research-assistant, email-sequence-writer, content-repurposer |
+| Outras plataformas de anúncios | tiktok-ads-audit, microsoft-ads-search-audit, linkedin-ads-audit, reddit-ads-audit |
+| Diagnóstico e relatórios | cpa-diagnostics, anomaly-detection, pacing-monitor, day-hour-performance-breakdown, geo-performance-analysis, device-performance-split, weekly-account-summary, client-report-narratives |
+| Orçamento e mensuração | budget-scenario-planner, roas-forecasting, channel-mix-optimizer, ad-spend-allocator, attribution-model-comparison, conversion-path-analysis, performance-benchmarking, utm-tracking-generator, campaign-naming-convention-builder |
+| Criativos, testes e páginas | ad-copy-variant-generator, ab-test-analyzer, landing-page-audit, competitor-teardown, icp-research-assistant, email-sequence-writer, content-repurposer |
 | SEO | e2e-seo-assistant, programmatic-seo-builder, programmatic-seo-playbook |
-| AI visibility | ai-visibility-audit, citation-source-gap-finder, content-aeo-optimizer, brand-answer-monitoring |
+| Visibilidade em IA | ai-visibility-audit, citation-source-gap-finder, content-aeo-optimizer, brand-answer-monitoring |
 
-## What changed in v2
+## O que mudou na v2
 
-- The repo moved to [Ryze-AI-Adgent/marketing-engineering-skills](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills). Old links and clone URLs redirect here.
-- Every skill rewritten to the standard above: input contract, reconcile step, written thresholds, fixed output.
-- New: tiktok-ads-audit and microsoft-ads-search-audit.
-- Merged duplicates: landing-page-audit-39 into landing-page-audit, ab-test-setup-and-analysis into ab-test-analyzer.
-- Current platform practice: no Aggregated Event Measurement for Meta web conversions, only the attribution models GA4 still offers, fatigue judged per ad under Advantage+ delivery, no SKAG restructures, no generic industry benchmarks as verdicts.
-- Every skill opens with a short Setup step: it checks for the Ryze MCP and asks you to connect it before it runs.
-
----
-
-## Common questions
-
-**What is marketing engineering?** Running marketing work as defined procedures: fixed inputs, checks that the data reconciles, explicit rules and a fixed output, so the result does not depend on who (or which model run) did it.
-
-**How do I install the skills in Claude Code?** `claude plugin marketplace add Ryze-AI-Adgent/marketing-engineering-skills` then `claude plugin install marketing-engineering-skills@ryze`. Or copy the `skills/` folders into `~/.claude/skills/`.
-
-**Do the skills need the Ryze MCP?** No. They run on pasted exports too. With the free connector (`claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`) Claude reads your live Google Ads, Meta Ads, GA4 and Search Console data itself.
-
-**Do they work in Cursor, ChatGPT or Claude Desktop?** Yes. The skills are plain Markdown and the connector URL is the same in every client.
-
-**Can I change a threshold?** Yes, edit the number in the SKILL.md. That is the point: the rule is in the file, versioned in git.
-
-**Are they free?** Yes, all 49, MIT licensed, no signup.
+- O repositório foi movido para [Ryze-AI-Adgent/marketing-engineering-skills](https://github.com/Ryze-AI-Adgent/marketing-engineering-skills). Links e URLs de clone antigos redirecionam para cá.
+- Todas as skills foram reescritas segundo o padrão acima: contrato de entrada, passo de conciliação, limites escritos, saída fixa.
+- Novas: tiktok-ads-audit e microsoft-ads-search-audit.
+- Duplicadas mescladas: landing-page-audit-39 em landing-page-audit, ab-test-setup-and-analysis em ab-test-analyzer.
+- Prática atual das plataformas: sem Aggregated Event Measurement para conversões web no Meta, só os modelos de atribuição que o GA4 ainda oferece, fadiga avaliada por anúncio sob a entrega Advantage+, sem reestruturações em SKAG, sem benchmarks genéricos de setor como veredito.
+- Toda skill começa com um passo curto de Configuração: ela verifica se o Ryze MCP está disponível e pede para você conectá-lo antes de rodar.
 
 ---
 
-## Requirements
+## Perguntas frequentes
 
-- Claude Pro, Max, Team or Enterprise at [claude.ai](https://claude.ai), or Claude Code / Cursor
-- The free [Ryze MCP connector](https://connector.get-ryze.ai/mcp) for live account data (skills also run on pasted exports)
+**O que é marketing engineering?** Executar o trabalho de marketing como procedimentos definidos: entradas fixas, verificações de que os dados se conciliam, regras explícitas e uma saída fixa, para que o resultado não dependa de quem (ou de qual execução do modelo) fez o trabalho.
+
+**Como instalo as skills no Claude Code?** `claude plugin marketplace add Ryze-AI-Adgent/marketing-engineering-skills` e depois `claude plugin install marketing-engineering-skills@ryze`. Ou copie as pastas de `skills/` para `~/.claude/skills/`.
+
+**As skills precisam do Ryze MCP?** Não. Elas também rodam sobre exportações coladas. Com o conector gratuito (`claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`), o próprio Claude lê os seus dados em tempo real de Google Ads, Meta Ads, GA4 e Search Console.
+
+**Funcionam no Cursor, no ChatGPT ou no Claude Desktop?** Sim. As skills são Markdown puro e a URL do conector é a mesma em todos os clientes.
+
+**Posso mudar um limite?** Sim, edite o número no SKILL.md. Essa é a ideia: a regra está no arquivo, versionada no git.
+
+**São gratuitas?** Sim, todas as 49, com licença MIT e sem cadastro.
 
 ---
 
-## Support
+## Requisitos
 
-These skills are **100% free**.
-
-Need help? Contact us at **hello@get-ryze.ai**
+- Claude Pro, Max, Team ou Enterprise em [claude.ai](https://claude.ai), ou Claude Code / Cursor
+- O [conector Ryze MCP](https://connector.get-ryze.ai/mcp) gratuito para dados da conta em tempo real (as skills também rodam sobre exportações coladas)
 
 ---
 
-Built by [Ryze AI](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills) — AI that runs your paid ads
+## Suporte
+
+Estas skills são **100% gratuitas**.
+
+Precisa de ajuda? Fale com a gente em **hello@get-ryze.ai**
+
+---
+
+Criado pela [Ryze AI](https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills): IA que gerencia os seus anúncios pagos

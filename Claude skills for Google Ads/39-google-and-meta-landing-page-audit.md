@@ -1,3 +1,3 @@
-# Merged
+# Mesclada
 
-This skill was merged into [landing-page-audit](../skills/landing-page-audit/SKILL.md) in v2.
+Esta skill foi mesclada em [landing-page-audit](../skills/landing-page-audit/SKILL.md) na v2.

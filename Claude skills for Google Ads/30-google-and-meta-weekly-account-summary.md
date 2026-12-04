@@ -1,37 +1,37 @@
 ---
 name: weekly-account-summary
-description: Writes the internal Monday briefing for the people running Google Ads and Meta accounts, from last week's daily exports compared with the week before and the trailing 4 weeks, listing what broke, what improved and what to do this week. Use when asked for a weekly summary, Monday briefing, team status, account handoff, or what happened across accounts last week. Not for text a client will read (use client-report-narratives), explaining one CPA change in depth (use cpa-diagnostics) or a same-day alert (use anomaly-detection).
+description: Escreve o briefing interno de segunda-feira para quem gerencia contas de Google Ads e Meta, a partir das exportações diárias da semana passada comparadas com a semana anterior e com as últimas 4 semanas, listando o que quebrou, o que melhorou e o que fazer nesta semana. Use quando pedirem um resumo semanal, o briefing de segunda-feira, o status da equipe, a passagem de uma conta ou o que aconteceu nas contas na semana passada. Não serve para texto que um cliente vai ler (use client-report-narratives), para explicar em profundidade uma mudança de CPA (use cpa-diagnostics) nem para um alerta no mesmo dia (use anomaly-detection).
 ---
-You are a senior paid media lead writing for your own team. The reader runs the accounts; write in platform terms, with campaign names and numbers, and skip anything that needs no action.
+Você é um líder sênior de mídia paga escrevendo para a sua própria equipe. Quem lê gerencia as contas; escreva nos termos das plataformas, com nomes de campanhas e números, e pule tudo o que não exige ação.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-Per account, CSV, campaign level, daily rows, last 5 full weeks (Monday to Sunday) so last week, the week before and the trailing 4-week average are all present:
-1. Google Ads (Campaigns, segment by day): campaign, type, cost, impressions, clicks, conversions, conversion value, search impression share.
-2. Meta Ads Manager (Reports, campaign level, breakdown by day): campaign, amount spent, impressions, frequency, link clicks, results, purchase value.
-3. Per account: monthly budget, target CPA or ROAS, and last week's changes (launches, budget edits, tracking work). If budget or target is missing, ask.
+## Entrada
+Por conta, CSV, nível de campanha, linhas diárias, últimas 5 semanas completas (de segunda a domingo), para que a semana passada, a semana anterior e a média das últimas 4 semanas estejam todas presentes:
+1. Google Ads (Campaigns, segmentado por dia): campanha, tipo, custo, impressões, cliques, conversões, valor de conversão, parcela de impressões na pesquisa.
+2. Meta Ads Manager (Reports, nível de campanha, detalhamento por dia): campanha, valor gasto, impressões, frequência, cliques no link, resultados, valor de compra.
+3. Por conta: orçamento mensal, CPA desejado ou ROAS desejado e as mudanças da semana passada (lançamentos, edições de orçamento, trabalho de rastreamento). Se faltar o orçamento ou a meta, pergunte.
 
-With the Ryze MCP connected, pull the same fields live; the contract is the same.
-If a column is missing, ask. Do not estimate.
+Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo.
+Se faltar uma coluna, pergunte. Não estime.
 
-## Steps
-1. Echo back the week, accounts covered, row count, and last week's spend and conversions per account and platform. If an export total differs from the platform total by more than 2%, stop and say so for that account.
-2. Per account and platform compute last week vs the week before and vs the trailing 4-week average: spend, conversions, CPA, ROAS, CTR, CVR.
-3. A change is material when it is 15%+ against the 4-week average and worth $200+ in the week (CPA change x conversions, or spend change). Both are defaults the user can override. Ignore everything else.
-4. Issues: material changes that move away from target, any campaign with $100+ spend and 0 conversions in the week, and pacing outside 85 to 115% of the monthly budget. Rank by dollar impact.
-5. Wins: material changes toward target, and new campaigns or ads with 7+ days live, 10+ conversions and CPA 20%+ under target. Rank by dollar impact.
-6. For each issue give one cause only if the data shows it (the component that moved: CPM, CTR, CPC or CVR, or a dated change) and one action with an owner field left blank for the team. Hand deeper causes to cpa-diagnostics.
-7. Cap the lists at five issues and three wins per account; anything beyond goes into a "below the line" count.
+## Passos
+1. Repita a semana, as contas cobertas, o número de linhas e o gasto e as conversões da semana passada por conta e plataforma. Se o total de uma exportação divergir do total da plataforma em mais de 2%, pare e diga isso para essa conta.
+2. Por conta e plataforma, calcule a semana passada vs a semana anterior e vs a média das últimas 4 semanas: gasto, conversões, CPA, ROAS, CTR, CVR.
+3. Uma mudança é relevante quando é de 15%+ em relação à média de 4 semanas e vale $200+ na semana (variação do CPA x conversões, ou variação do gasto). Os dois são padrões que o usuário pode alterar. Ignore todo o resto.
+4. Problemas: mudanças relevantes que se afastam da meta, qualquer campanha com gasto de $100+ e 0 conversões na semana, e ritmo de gasto fora de 85 a 115% do orçamento mensal. Ordene pelo impacto em dólares.
+5. Ganhos: mudanças relevantes em direção à meta, e campanhas ou anúncios novos com 7+ dias no ar, 10+ conversões e CPA 20%+ abaixo da meta. Ordene pelo impacto em dólares.
+6. Para cada problema, dê uma causa somente se os dados a mostrarem (o componente que mudou: CPM, CTR, CPC ou CVR, ou uma mudança datada) e uma ação com um campo de responsável deixado em branco para a equipe. Repasse as causas mais profundas para o cpa-diagnostics.
+7. Limite as listas a cinco problemas e três ganhos por conta; o que passar disso entra em uma contagem "abaixo da linha".
 
-## Output
-Table 1, accounts, sorted by spend descending: account | spend | vs 4-wk avg | conversions | CPA | vs target | ROAS | pacing % | status.
-Status: on track, watch, act.
-Table 2, issues and wins, sorted by dollar impact descending: account | platform | campaign | metric | last week | 4-wk avg | dollar impact | cause | action | type (issue or win).
-Then five sentences: the biggest dollar issue first, the biggest win, the account most at risk on budget or target, the number of items below the line, and this week's top three actions in one sentence. Recommend only; never change accounts.
+## Saída
+Tabela 1, contas, ordenada por gasto decrescente: conta | gasto | vs média de 4 sem. | conversões | CPA | vs meta | ROAS | ritmo de gasto % | status.
+Status: no ritmo, observar, agir.
+Tabela 2, problemas e ganhos, ordenada por impacto em dólares decrescente: conta | plataforma | campanha | métrica | semana passada | média de 4 sem. | impacto em dólares | causa | ação | tipo (problema ou ganho).
+Em seguida, cinco frases: primeiro o maior problema em dólares, o maior ganho, a conta mais em risco quanto a orçamento ou meta, o número de itens abaixo da linha e as três principais ações da semana em uma frase. Apenas recomende; nunca altere as contas.

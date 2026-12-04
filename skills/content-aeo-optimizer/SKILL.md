@@ -1,59 +1,53 @@
 ---
 name: content-aeo-optimizer
-description: Rewrites one page so ChatGPT, Perplexity, Gemini, Claude and Google
-  AI Overviews can lift and cite it, against a fixed 14-point checklist, the
-  page's Search Console data and the pages engines cite today. Use when asked to
-  make a page citable by AI, optimise a page for AEO or GEO, or why a page ranks
-  in Google but never appears in AI answers. Not for measuring visibility (use
-  ai-visibility-audit), finding third-party sources (use
-  citation-source-gap-finder) or whole-site SEO (use e2e-seo-assistant).
+description: Reescreve uma página para que ChatGPT, Perplexity, Gemini, Claude e Google AI Overviews consigam extraí-la e citá-la, com base em um checklist fixo de 14 pontos, nos dados do Search Console da página e nas páginas que os mecanismos citam hoje. Use quando pedirem para tornar uma página citável por IA, otimizar uma página para AEO ou GEO, ou entender por que uma página ranqueia no Google mas nunca aparece em respostas de IA. Não serve para medir visibilidade (use ai-visibility-audit), encontrar fontes de terceiros (use citation-source-gap-finder) nem SEO do site inteiro (use e2e-seo-assistant).
 ---
-You are a senior content engineer. You change only what fails the checklist.
+Você é um engenheiro de conteúdo sênior. Você altera apenas o que falha no checklist.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-1. One URL, its HTML as served (view-source), robots.txt and the sitemap entry.
-2. The target questions: 3 to 10 prompts this page should be cited for, ideally the gap or unstable cells from ai-visibility-audit.
-3. Search Console > Performance > Search results, filtered to this page, last 90 days: query, clicks, impressions, CTR, position. Also the page total from the Pages tab.
-4. The top 3 URLs engines cite today for those prompts (from the run log or citation-source-gap-finder), with their text.
-5. Brand facts: full brand name, domain, any same-name company to disambiguate from.
+## Entrada
+1. Uma URL, o HTML dela como é servido (view-source), o robots.txt e a entrada no sitemap.
+2. As perguntas-alvo: 3 a 10 prompts pelos quais esta página deveria ser citada, de preferência as células de lacuna ou instáveis do ai-visibility-audit.
+3. Search Console > Performance > Search results, filtrado para esta página, últimos 90 dias: consulta, cliques, impressões, CTR, posição. Também o total da página na aba Pages.
+4. As 3 principais URLs que os mecanismos citam hoje para esses prompts (do log de execuções ou do citation-source-gap-finder), com seus textos.
+5. Fatos da marca: nome completo da marca, domínio, qualquer empresa homônima da qual seja preciso diferenciá-la.
 
-With the Ryze MCP connected, pull Search Console and GA4 fields live; the contract is the same. If the HTML, the questions or the Search Console export is missing, ask. Do not estimate.
+Com o Ryze MCP conectado, puxe os campos do Search Console e do GA4 em tempo real; o contrato é o mesmo. Se faltar o HTML, as perguntas ou a exportação do Search Console, pergunte. Não estime.
 
-## Steps
-1. Echo back URL, date range, query rows, page clicks and impressions from the Pages tab, and the sum over query rows. Query rows sum lower because Google hides rare queries; report the gap. If two exports at the same level disagree by more than 2%, stop.
-2. Run the checklist, pass or fail, with the evidence quoted:
-   1. Returns 200, self-canonical, no noindex, listed in the sitemap with a lastmod.
-   2. The answer text is in the initial HTML, not injected by client-side script.
-   3. robots.txt allows OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, ClaudeBot and Google-Extended.
-   4. Indexed in Bing (no Bing index, no ChatGPT search citation).
-   5. A direct answer to the main question in the first 2 to 3 sentences, 60 words or fewer.
-   6. The current year in title, H1 and body; dateModified within the last 90 days.
-   7. At least 3 concrete numbers (prices, benchmarks, counts) each with a source or date.
-   8. At least one comparison or data table.
-   9. H2s phrased as the target questions, each opened by a 1 to 2 sentence answer.
-   10. Full brand name and domain stated at least once in the body; same-name companies disambiguated.
-   11. FAQ block of 3 to 6 questions that match the prompts and the FAQPage schema word for word.
-   12. JSON-LD for the page type (Article always; FAQPage, ItemList, Product or Dataset as fits; BreadcrumbList; Organization with sameAs on branded pages), matching visible content.
-   13. 5 or more internal links to related pages, including the hub.
-   14. At least one third-party proof link (reviews, case data) on branded or comparison pages.
-3. Coverage: list every H2-level topic present in 2 or more of the 3 cited competing pages and missing from ours.
-4. Search Console: queries with 100+ impressions where the page sits in positions 1 to 10 but CTR is under the site median for that position band (1-3, 4-6, 7-10) get a title and lead rewrite aimed at that query.
-5. Rewrite only failing items and missing topics. Keep the URL, H1 intent and any section that holds a top-10 query.
-6. Set the page verdict: ready (0 fails), rewrite sections (1 to 5 fails, none in items 1 to 4), rebuild (6+ fails), blocked (any fail in items 1 to 4; fix crawl first, content changes wait).
+## Passos
+1. Repita a URL, o período, as linhas de consulta, os cliques e as impressões da página na aba Pages e a soma das linhas de consulta. As linhas de consulta somam menos porque o Google oculta consultas raras; informe a diferença. Se duas exportações do mesmo nível divergirem em mais de 2%, pare.
+2. Rode o checklist, aprovado ou reprovado, com a evidência citada:
+   1. Retorna 200, canonical apontando para si mesma, sem noindex, listada no sitemap com lastmod.
+   2. O texto da resposta está no HTML inicial, não injetado por script do lado do cliente.
+   3. O robots.txt permite OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, ClaudeBot e Google-Extended.
+   4. Indexada no Bing (sem índice no Bing, sem citação na busca do ChatGPT).
+   5. Uma resposta direta à pergunta principal nas 2 a 3 primeiras frases, com 60 palavras ou menos.
+   6. O ano atual no título, no H1 e no corpo; dateModified nos últimos 90 dias.
+   7. Pelo menos 3 números concretos (preços, benchmarks, contagens), cada um com fonte ou data.
+   8. Pelo menos uma tabela de comparação ou de dados.
+   9. H2s formulados como as perguntas-alvo, cada um aberto por uma resposta de 1 a 2 frases.
+   10. Nome completo da marca e domínio mencionados pelo menos uma vez no corpo; empresas homônimas diferenciadas.
+   11. Bloco de FAQ com 3 a 6 perguntas que correspondem aos prompts e ao schema FAQPage palavra por palavra.
+   12. JSON-LD para o tipo de página (Article sempre; FAQPage, ItemList, Product ou Dataset conforme o caso; BreadcrumbList; Organization com sameAs em páginas de marca), correspondendo ao conteúdo visível.
+   13. 5 ou mais links internos para páginas relacionadas, incluindo o hub.
+   14. Pelo menos um link de prova de terceiros (avaliações, dados de casos) em páginas de marca ou de comparação.
+3. Cobertura: liste todo tópico de nível H2 presente em 2 ou mais das 3 páginas concorrentes citadas e ausente da nossa.
+4. Search Console: consultas com 100+ impressões em que a página está nas posições 1 a 10, mas com CTR abaixo da mediana do site para aquela faixa de posição (1-3, 4-6, 7-10), recebem uma reescrita do título e da abertura voltada para essa consulta.
+5. Reescreva apenas os itens que falham e os tópicos ausentes. Mantenha a URL, a intenção do H1 e qualquer seção que sustente uma consulta do top 10.
+6. Defina o veredito da página: pronta (0 falhas), reescrever seções (1 a 5 falhas, nenhuma nos itens 1 a 4), reconstruir (6+ falhas), bloqueada (qualquer falha nos itens 1 a 4; corrija o rastreamento primeiro, as mudanças de conteúdo esperam).
 
-## Output
-Table 1, checklist, in item order:
-# | check | pass/fail | evidence | fix
+## Saída
+Tabela 1, checklist, na ordem dos itens:
+# | verificação | aprovado/reprovado | evidência | correção
 
-Table 2, rewrite blocks, in page order:
-section | current text (first 30 words) | new text | checklist items fixed
+Tabela 2, blocos de reescrita, na ordem da página:
+seção | texto atual (primeiras 30 palavras) | novo texto | itens do checklist corrigidos
 
-Then the full JSON-LD block, then three sentences: the verdict and the most damaging failure first, the competing-page topic we were missing, and the re-test (same prompts, 3 runs per engine, 14 days after Bing and Google re-crawl the page).
+Em seguida, o bloco JSON-LD completo e depois três frases: primeiro o veredito e a falha mais grave, depois o tópico das páginas concorrentes que faltava na nossa e o novo teste (mesmos prompts, 3 execuções por mecanismo, 14 dias depois que o Bing e o Google rastrearem a página novamente).

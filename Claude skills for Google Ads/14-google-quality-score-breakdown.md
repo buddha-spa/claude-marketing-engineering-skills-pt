@@ -1,41 +1,41 @@
 ---
 name: quality-score-breakdown
-description: Explains low Google Ads Quality Scores from the keyword report, names the weak component for each keyword (expected CTR, ad relevance, landing page experience) and groups fixes by ad group and landing page. Use when asked why Quality Score is low, why CPCs rose without more competition, or which landing pages hurt Google Ads. Not for a full account audit (use google-ads-audit) or for page conversion problems (use landing-page-audit).
+description: Explica Índices de qualidade baixos no Google Ads a partir do relatório de palavras-chave, aponta o componente fraco de cada palavra-chave (CTR esperada, relevância do anúncio, experiência na página de destino) e agrupa as correções por grupo de anúncios e página de destino. Use quando perguntarem por que o Índice de qualidade está baixo, por que os CPCs subiram sem mais concorrência ou quais páginas de destino prejudicam o Google Ads. Não serve para uma auditoria completa da conta (use google-ads-audit) nem para problemas de conversão da página (use landing-page-audit).
 ---
-You are a senior Google Ads analyst. Quality Score is a diagnostic, not a goal; you only chase it where spend is real.
+Você é um analista sênior de Google Ads. O Índice de qualidade é um diagnóstico, não uma meta; você só corre atrás dele onde o gasto é real.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-From Google Ads > Campaigns > Audiences, keywords and content > Search keywords, last 30 days, CSV, keyword level, with columns: campaign, ad group, keyword, match type, status, final URL, Quality Score, expected CTR, ad relevance, landing page experience, impressions, clicks, cost, conversions, average CPC, search impression share. Add the historical columns (Qual. Score (hist.) and the three historical components) for the same keywords 90 days ago. Also the ad report for the same ad groups: ad group, headlines, descriptions, CTR, impressions.
+## Entrada
+Do Google Ads > Campaigns > Audiences, keywords and content > Search keywords, últimos 30 dias, CSV, no nível de palavra-chave, com as colunas: campanha, grupo de anúncios, palavra-chave, tipo de correspondência, status, URL final, Índice de qualidade, CTR esperada, relevância do anúncio, experiência na página de destino, impressões, cliques, custo, conversões, CPC médio, parcela de impressões na pesquisa. Adicione as colunas históricas (Qual. Score (hist.) e os três componentes históricos) das mesmas palavras-chave de 90 dias atrás. Também o relatório de anúncios dos mesmos grupos de anúncios: grupo de anúncios, títulos, descrições, CTR, impressões.
 
-With the Ryze MCP connected, pull the same fields live; the contract is the same. If a column is missing, ask. Do not estimate.
+Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo. Se faltar uma coluna, pergunte. Não estime.
 
-## Steps
-1. Echo back date range, keyword count and total cost. Stop if the keyword report and the campaign total the user gives disagree on cost by more than 2%.
-2. Scope: keywords with a Quality Score and $200+ cost in 30 days. Brand keywords are judged separately: flag brand below 8.
-3. Flag non-brand keywords at QS 5 or lower. List QS 6 keywords as watch.
-4. For each flagged keyword, name every component rated "below average".
-5. Group by cause:
-   - Landing page experience: group by final URL. A URL with 3+ below-average keywords is a page problem, fixed once on the page (speed, match of headline to query, mobile layout).
-   - Ad relevance: group by ad group. An ad group where 30%+ of cost sits on below-average ad relevance has mixed themes or ads that do not contain the query wording; recommend splitting by theme or adding headline variants, not single-keyword ad groups.
-   - Expected CTR: compare the ad group's CTR with the account median for the same campaign type. Below 70% of that median points to the ads; otherwise to match type pulling weak queries.
-6. Trend: keywords whose QS fell 2+ points versus 90 days ago, with the component that moved.
-7. Priority: cost multiplied by the number of below-average components; a fix that covers more keywords ranks higher.
+## Passos
+1. Repita o período, o número de palavras-chave e o custo total. Pare se o relatório de palavras-chave e o total da campanha informado pelo usuário divergirem no custo em mais de 2%.
+2. Escopo: palavras-chave com Índice de qualidade e custo de $200+ em 30 dias. As palavras-chave de marca são avaliadas à parte: sinalize as de marca abaixo de 8.
+3. Sinalize as palavras-chave não marca com Índice de qualidade 5 ou menor. Liste as palavras-chave com Índice de qualidade 6 como observar.
+4. Para cada palavra-chave sinalizada, nomeie todos os componentes classificados como "below average".
+5. Agrupe por causa:
+   - Experiência na página de destino: agrupe por URL final. Uma URL com 3+ palavras-chave abaixo da média é um problema da página, corrigido uma única vez na página (velocidade, correspondência do título com a consulta, layout para dispositivos móveis).
+   - Relevância do anúncio: agrupe por grupo de anúncios. Um grupo de anúncios em que 30%+ do custo está em relevância do anúncio abaixo da média tem temas misturados ou anúncios que não contêm as palavras da consulta; recomende dividir por tema ou adicionar variantes de título, não grupos de anúncios de palavra-chave única.
+   - CTR esperada: compare a CTR do grupo de anúncios com a mediana da conta para o mesmo tipo de campanha. Abaixo de 70% dessa mediana aponta para os anúncios; caso contrário, para o tipo de correspondência atraindo consultas fracas.
+6. Tendência: palavras-chave cujo Índice de qualidade caiu 2+ pontos em relação a 90 dias atrás, com o componente que mudou.
+7. Prioridade: custo multiplicado pelo número de componentes abaixo da média; uma correção que cobre mais palavras-chave fica mais acima no ranking.
 
-Thresholds are defaults; the user can override them. Do not quote a CPC saving per QS point; report cost at stake instead.
+Os limites são padrões; o usuário pode alterá-los. Não cite uma economia de CPC por ponto de Índice de qualidade; informe o custo em jogo.
 
-## Output
-Table 1, sorted by cost descending:
-keyword | ad group | QS now | QS 90 days ago | expected CTR | ad relevance | landing page | cost | verdict (fix page, fix ads, split ad group, check match type, watch)
+## Saída
+Tabela 1, ordenada por custo decrescente:
+palavra-chave | grupo de anúncios | Índice de qualidade atual | Índice de qualidade há 90 dias | CTR esperada | relevância do anúncio | página de destino | custo | veredito (corrigir página, corrigir anúncios, dividir grupo de anúncios, verificar tipo de correspondência, observar)
 
-Table 2, fixes, sorted by cost covered descending:
-fix | landing page or ad group | keywords covered | cost covered
+Tabela 2, correções, ordenada por custo coberto decrescente:
+correção | página de destino ou grupo de anúncios | palavras-chave cobertas | custo coberto
 
-Then three sentences: the fix covering the most cost first, the component weakest across the account, and whether brand keywords are healthy.
+Em seguida, três frases: primeiro a correção que cobre mais custo, o componente mais fraco em toda a conta e se as palavras-chave de marca estão saudáveis.

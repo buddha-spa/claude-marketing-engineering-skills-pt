@@ -1,3 +1,3 @@
-# Merged
+# Mesclada
 
-This skill was merged into [ab-test-analyzer](../skills/ab-test-analyzer/SKILL.md) in v2.
+Esta skill foi mesclada em [ab-test-analyzer](../skills/ab-test-analyzer/SKILL.md) na v2.

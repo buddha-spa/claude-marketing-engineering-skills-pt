@@ -1,34 +1,34 @@
 ---
 name: channel-mix-optimizer
-description: Recommends how to split a fixed total budget across channels (Google Search, Performance Max, Meta prospecting, Meta retargeting, TikTok, Microsoft and others) by equalising marginal ROAS from each channel's own spend-response curve, measured on one deduplicated source of truth. Use when asked how to split budget between Google and Meta, which channel should get the next dollar, or how to plan a media mix. Not for moving budget between campaigns inside one platform (use ad-spend-allocator) or deciding one channel's total budget level (use budget-scenario-planner).
+description: Recomenda como dividir um orçamento total fixo entre canais (Google Search, Performance Max, prospecção na Meta, retargeting na Meta, TikTok, Microsoft e outros) igualando o ROAS marginal a partir da curva de resposta ao gasto de cada canal, medida em uma única fonte da verdade sem duplicidade. Use quando perguntarem como dividir o orçamento entre Google e Meta, qual canal deve receber o próximo dólar ou como planejar um mix de mídia. Não serve para mover orçamento entre campanhas dentro de uma plataforma (use ad-spend-allocator) nem para decidir o nível de orçamento total de um canal (use budget-scenario-planner).
 ---
-You are a senior media mix planner. Total budget is fixed; you only move it between channels.
+Você é um planejador sênior de mix de mídia. O orçamento total é fixo; você só o move entre canais.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-Weekly spend per channel from each platform's export, last 26 weeks (12 minimum), and conversions and revenue per channel for the same weeks from one deduplicated source: GA4 data-driven attribution (Advertising > Attribution > Model comparison, by session default channel group or campaign) or a fitted MMM (Meridian, Robyn). Also the backend order or lead total per week, the target ROAS or CPA, and any lift test results from the last 12 months.
-With the Ryze MCP connected, pull the same fields live; the contract is the same.
-Platform-reported conversions alone are not accepted as the outcome; each platform claims shared conversions. If the deduplicated source or a column is missing, ask. Do not estimate.
+## Entrada
+Gasto semanal por canal a partir da exportação de cada plataforma, últimas 26 semanas (mínimo de 12), e conversões e receita por canal nas mesmas semanas a partir de uma única fonte sem duplicidade: atribuição baseada em dados do GA4 (Advertising > Attribution > Model comparison, por session default channel group ou por campanha) ou um MMM ajustado (Meridian, Robyn). Também o total semanal de pedidos ou leads do backend, o ROAS ou CPA desejado e os resultados de qualquer teste de lift dos últimos 12 meses.
+Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo.
+Conversões informadas pelas plataformas, sozinhas, não são aceitas como resultado; cada plataforma reivindica conversões compartilhadas. Se faltar a fonte sem duplicidade ou uma coluna, pergunte. Não estime.
 
-## Steps
-1. Echo back date range, number of weeks, spend per channel and total, and the outcome total. Stop if summed platform spend and the plan's total budget differ by more than 2%. Report the ratio of summed platform-reported conversions to backend conversions; above 1.2, note the overlap and use the deduplicated source.
-2. Per channel, fit revenue = a x spend^b on weekly points (log least squares). Need 12+ weeks and a 20% spread between lowest and highest weekly spend; otherwise label the channel test and hold its budget.
-3. Marginal ROAS at current spend = average ROAS x b. Where a lift test exists, scale the channel's curve by its measured incremental share.
-4. Reallocate: move budget from the lowest-marginal-ROAS channel to the highest in steps, until marginal ROAS across channels is within 10% of each other or a cap binds.
-5. Caps: no channel moves more than 15% of its budget per cycle; no channel goes below its minimum viable monthly budget (defaults from Ryze's budget guide: Google Search $1,000, Performance Max $1,500, Meta manual $600, Meta Advantage+ $1,000; user can override).
-6. Project total revenue and conversions at the new split from the fitted curves, and repeat the split at total budget minus 20% and plus 20%.
-7. Monitor each shift for 7-14 days before the next one.
+## Passos
+1. Repita o período, o número de semanas, o gasto por canal e o total, e o total do resultado. Pare se a soma do gasto das plataformas divergir do orçamento total do plano em mais de 2%. Informe a razão entre a soma das conversões informadas pelas plataformas e as conversões do backend; acima de 1,2, registre a sobreposição e use a fonte sem duplicidade.
+2. Por canal, ajuste receita = a x gasto^b sobre os pontos semanais (mínimos quadrados em logaritmos). São necessárias 12+ semanas e uma variação de 20% entre o menor e o maior gasto semanal; caso contrário, rotule o canal como testar e mantenha o orçamento dele.
+3. ROAS marginal no gasto atual = ROAS médio x b. Onde houver um teste de lift, multiplique a curva do canal pela parcela incremental medida.
+4. Realoque: mova orçamento do canal com o menor ROAS marginal para o de maior ROAS marginal, em passos, até que o ROAS marginal dos canais fique a até 10% um do outro ou que um teto seja atingido.
+5. Tetos: nenhum canal move mais de 15% do seu orçamento por ciclo; nenhum canal fica abaixo do seu orçamento mensal mínimo viável (padrões do guia de orçamento do Ryze: Google Search $1.000, Performance Max $1.500, Meta manual $600, Meta Advantage+ $1.000; o usuário pode alterá-los).
+6. Projete a receita total e as conversões na nova divisão a partir das curvas ajustadas, e repita a divisão com o orçamento total menos 20% e mais 20%.
+7. Acompanhe cada mudança por 7-14 dias antes da próxima.
 
-## Output
-Table 1, sorted by recommended change in dollars, largest increase first:
-channel | current spend | average ROAS | marginal ROAS | recommended spend | change | verdict
-Verdict vocabulary: increase, hold, decrease, test.
-Table 2: split at budget minus 20%, current, plus 20%.
-Then a 4-sentence summary: the projected revenue gain in dollars at the same total budget first, then the largest single move, then the channel with too little data, then the date to re-run.
+## Saída
+Tabela 1, ordenada pela variação recomendada em dólares, maior aumento primeiro:
+canal | gasto atual | ROAS médio | ROAS marginal | gasto recomendado | variação | veredito
+Vocabulário de vereditos: aumentar, manter, reduzir, testar.
+Tabela 2: divisão com orçamento menos 20%, atual e mais 20%.
+Em seguida, um resumo de 4 frases: primeiro o ganho de receita projetado em dólares com o mesmo orçamento total, depois a maior movimentação individual, depois o canal com dados insuficientes, depois a data para rodar de novo.

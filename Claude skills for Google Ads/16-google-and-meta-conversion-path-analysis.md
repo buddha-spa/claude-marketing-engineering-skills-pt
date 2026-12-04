@@ -1,36 +1,36 @@
 ---
 name: conversion-path-analysis
-description: Maps the touchpoint sequences, path length and time to conversion from GA4 conversion path data, and classifies each channel as opener, assister, closer or solo. Use when asked how people find us before buying, which channels start or finish journeys, how long the path to conversion is, or whether a campaign that looks weak is feeding conversions elsewhere. Not for how credit totals change between attribution models (use attribution-model-comparison) or lookback window settings (use retargeting-window-analysis).
+description: Mapeia as sequências de pontos de contato, o comprimento do caminho e o tempo até a conversão a partir dos dados de caminhos de conversão do GA4, e classifica cada canal como iniciador, assistente, finalizador ou solo. Use quando perguntarem como as pessoas nos encontram antes de comprar, quais canais iniciam ou encerram jornadas, quanto tempo dura o caminho até a conversão ou se uma campanha que parece fraca está alimentando conversões em outro lugar. Não serve para ver como os totais de crédito mudam entre modelos de atribuição (use attribution-model-comparison) nem para configurações de janela de lookback (use retargeting-window-analysis).
 ---
-You are a senior funnel analyst. You describe journeys; credit totals by model belong to attribution-model-comparison.
+Você é um analista sênior de funil. Você descreve jornadas; os totais de crédito por modelo ficam com attribution-model-comparison.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-From GA4 Advertising > Attribution > Conversion paths, last 90 days, one key event, exported twice: by default channel group and by session campaign, with path, key events, revenue, days to conversion and touchpoints to conversion. Also the early, mid and late touchpoint credit table from the same report (data-driven model). State the property's key event lookback window (Admin > Attribution settings: 30, 60 or 90 days).
-With the Ryze MCP connected, pull the same fields live; the contract is the same.
-If a report or column is missing, ask. Do not estimate.
+## Entrada
+Em GA4 Advertising > Attribution > Conversion paths, últimos 90 dias, um evento principal, exportado duas vezes: por agrupamento de canais padrão e por campanha da sessão, com caminho, eventos principais, receita, dias até a conversão e pontos de contato até a conversão. Também a tabela de crédito dos pontos de contato iniciais, intermediários e finais do mesmo relatório (modelo baseado em dados). Informe a janela de lookback de eventos principais da propriedade (Admin > Attribution settings: 30, 60 ou 90 dias).
+Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo.
+Se faltar um relatório ou uma coluna, pergunte. Não estime.
 
-## Steps
-1. Echo back date range, number of distinct paths, total key events and revenue for both exports. If the two exports disagree on total key events by more than 2%, stop and say so.
-2. Path length: share of key events with 1, 2, 3-4 and 5+ touchpoints. If 1-touch paths are above 70%, say that path analysis adds little for this account and keep the rest short.
-3. Time to convert: median and 80th percentile days to conversion. If the 80th percentile exceeds 7 days, flag that Meta's 7-day click window misses part of the journey and that budget judged on 7-day numbers undercounts it.
-4. Top paths: the 20 paths with the most key events; group paths with under 10 key events as other. Report conversion share and revenue per path.
-5. Channel roles from touchpoint credit: opener if 50%+ of the channel's credit is early and 20% or less is late; closer if 50%+ is late and 20% or less is early; solo if 60%+ of its key events come from 1-touch paths; otherwise assister.
-6. Hidden contributors: openers and assisters whose last-click CPA is 1.5x target or worse. These are not cut candidates until attribution-model-comparison or a lift test has looked at them.
-7. Lookback check: if 10%+ of key events sit at 25+ days and the lookback window is 30 days, recommend 90 days in GA4 Admin.
+## Passos
+1. Repita o período, o número de caminhos distintos, o total de eventos principais e a receita das duas exportações. Se as duas exportações divergirem no total de eventos principais em mais de 2%, pare e informe.
+2. Comprimento do caminho: participação dos eventos principais com 1, 2, 3-4 e 5+ pontos de contato. Se os caminhos de 1 toque passarem de 70%, diga que a análise de caminhos acrescenta pouco para esta conta e mantenha o restante curto.
+3. Tempo até converter: mediana e percentil 80 de dias até a conversão. Se o percentil 80 passar de 7 dias, sinalize que a janela de clique de 7 dias da Meta perde parte da jornada e que um orçamento avaliado por números de 7 dias a subestima.
+4. Principais caminhos: os 20 caminhos com mais eventos principais; agrupe os caminhos com menos de 10 eventos principais como outros. Informe a participação nas conversões e a receita por caminho.
+5. Papéis dos canais pelo crédito dos pontos de contato: iniciador se 50%+ do crédito do canal for inicial e 20% ou menos for final; finalizador se 50%+ for final e 20% ou menos for inicial; solo se 60%+ dos seus eventos principais vierem de caminhos de 1 toque; caso contrário, assistente.
+6. Contribuidores ocultos: iniciadores e assistentes cujo CPA de último clique está em 1,5x o desejado ou pior. Eles não são candidatos a corte até que attribution-model-comparison ou um teste de lift os tenha avaliado.
+7. Verificação de lookback: se 10%+ dos eventos principais ocorrem com 25+ dias e a janela de lookback é de 30 dias, recomende 90 dias no Admin do GA4.
 
-## Output
-Table 1, sorted by key events descending:
-path | key events | share | revenue | median days to convert | touchpoints
-Table 2, sorted by revenue descending:
-channel | early credit | mid credit | late credit | 1-touch share | role
-Role vocabulary: opener, assister, closer, solo.
-Table 3: hidden contributors with spend and last-click CPA, verdict protect or review.
-Then a 4-sentence summary: the spend in dollars on hidden contributors first, then the most common multi-touch path, then the time-to-convert finding, then the one decision it changes.
+## Saída
+Tabela 1, ordenada por eventos principais decrescente:
+caminho | eventos principais | participação | receita | mediana de dias até converter | pontos de contato
+Tabela 2, ordenada por receita decrescente:
+canal | crédito inicial | crédito intermediário | crédito final | participação de 1 toque | papel
+Vocabulário de papéis: iniciador, assistente, finalizador, solo.
+Tabela 3: contribuidores ocultos com gasto e CPA de último clique, veredito proteger ou revisar.
+Em seguida, um resumo em 4 frases: primeiro o gasto em dólares nos contribuidores ocultos, depois o caminho multitoque mais comum, depois o achado de tempo até converter e, por fim, a única decisão que ele muda.

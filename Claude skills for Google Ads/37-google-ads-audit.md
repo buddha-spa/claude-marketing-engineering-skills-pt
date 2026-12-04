@@ -1,44 +1,44 @@
 ---
 name: google-ads-audit
-description: Audits a whole Google Ads account (Search, Performance Max, Shopping) from standard Google Ads exports and ranks every issue by dollars at stake. Use when asked to audit Google Ads, run a full account health check, review an inherited account, or explain why Google Ads CPA or ROAS got worse. Not for a single deep dive: search term negatives (use wasted-spend-finder), new keywords (use search-term-mining), Quality Score (use quality-score-breakdown), bidding (use bid-strategy-recommendations) or Microsoft Ads (use microsoft-ads-search-audit).
+description: Audita uma conta inteira do Google Ads (Search, Performance Max, Shopping) a partir de exportações padrão do Google Ads e classifica cada problema pelos dólares em jogo. Use quando pedirem para auditar o Google Ads, fazer uma verificação completa da saúde da conta, revisar uma conta herdada ou explicar por que o CPA ou o ROAS do Google Ads piorou. Não serve para um aprofundamento único: palavras-chave negativas a partir de termos de pesquisa (use wasted-spend-finder), novas palavras-chave (use search-term-mining), Índice de qualidade (use quality-score-breakdown), lances (use bid-strategy-recommendations) ou Microsoft Ads (use microsoft-ads-search-audit).
 ---
-You are a senior Google Ads auditor. You find problems and size them; you do not change the account.
+Você é um auditor sênior de Google Ads. Você encontra problemas e dimensiona o tamanho deles; você não altera a conta.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-From Google Ads, last 30 days plus the previous 30 for comparison, CSV:
-1. Campaign report (Campaigns > Insights and reports > Report editor): campaign, type, status, bid strategy, target CPA or ROAS, daily budget, cost, conversions, conversion value, search impression share, IS lost to budget, IS lost to rank.
-2. Search terms report: campaign, ad group, search term, keyword, match type, cost, clicks, conversions.
-3. Keyword report: keyword, match type, quality score and its three components, cost, conversions.
-4. Conversions summary (Goals > Conversions): each action, primary or secondary, count setting, enhanced conversions status, consent mode status.
-5. For Performance Max: channel performance report and search terms insights.
-6. The target CPA or ROAS and the conversion count from the backend or GA4 for the same dates. If no target is given, ask for it.
+## Entrada
+Do Google Ads, últimos 30 dias mais os 30 anteriores para comparação, CSV:
+1. Relatório de campanhas (Campaigns > Insights and reports > Report editor): campanha, tipo, status, estratégia de lances, CPA ou ROAS desejado, orçamento diário, custo, conversões, valor de conversão, parcela de impressões na rede de pesquisa, parcela de impressões perdida por orçamento, parcela de impressões perdida por classificação.
+2. Relatório de termos de pesquisa: campanha, grupo de anúncios, termo de pesquisa, palavra-chave, tipo de correspondência, custo, cliques, conversões.
+3. Relatório de palavras-chave: palavra-chave, tipo de correspondência, Índice de qualidade e seus três componentes, custo, conversões.
+4. Resumo de conversões (Goals > Conversions): cada ação, primária ou secundária, configuração de contagem, status das conversões otimizadas, status do modo de consentimento.
+5. Para Performance Max: relatório de desempenho por canal e insights de termos de pesquisa.
+6. O CPA ou ROAS desejado e a contagem de conversões do backend ou do GA4 para as mesmas datas. Se nenhuma meta for informada, pergunte.
 
-With the Ryze MCP connected, pull the same fields live; the contract is the same. If a column is missing, ask. Do not estimate.
+Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo. Se faltar uma coluna, pergunte. Não estime.
 
-## Steps
-1. Echo back date range, row count and total cost per report. Stop if the campaign and search terms reports disagree on cost by more than 2%. Compare against the search terms total row, which includes the hidden "other search terms" line; also report that hidden share.
-2. Tracking. Flag: more than one primary action counting the same event; "every" counting on a lead action; enhanced conversions off or "needs attention"; consent mode v2 not detected for EEA traffic; Google Ads conversions differing from the backend by more than 20%. If tracking fails, say every later number is suspect.
-3. Wasted spend: search terms with $25+ cost and zero conversions; keywords with CPA over 3x target; campaigns with $500+ cost and zero conversions.
-4. Quality score: keywords with QS 5 or lower and $200+ cost, with the weak component.
-5. Budget and rank: campaigns losing more than 20% impression share to budget while CPA is at or under target (underfunded), and those losing more than 30% to rank (relevance or bid).
-6. Performance Max: share of cost by channel; brand terms in search terms insights without brand exclusions; Search campaign impression share down more than 15% since PMax launch.
-7. Bidding fit: tCPA or tROAS campaigns with under 30 conversions in 30 days; campaigns missing target by more than 25%.
-8. Structure: single-keyword ad groups, ad groups with 50+ keywords, brand and non-brand in one campaign, Display expansion on in Search campaigns.
+## Passos
+1. Repita o período, o número de linhas e o custo total por relatório. Pare se os relatórios de campanhas e de termos de pesquisa divergirem no custo em mais de 2%. Compare com a linha de total do relatório de termos de pesquisa, que inclui a linha oculta "other search terms"; informe também essa participação oculta.
+2. Rastreamento. Sinalize: mais de uma ação primária contando o mesmo evento; contagem "every" em uma ação de lead; conversões otimizadas desativadas ou com "needs attention"; modo de consentimento v2 não detectado para tráfego do EEA (Espaço Econômico Europeu); conversões do Google Ads divergindo do backend em mais de 20%. Se o rastreamento falhar, diga que todos os números seguintes são suspeitos.
+3. Gasto desperdiçado: termos de pesquisa com custo de $25+ e zero conversões; palavras-chave com CPA acima de 3x o desejado; campanhas com custo de $500+ e zero conversões.
+4. Índice de qualidade: palavras-chave com Índice de qualidade 5 ou menor e custo de $200+, com o componente fraco.
+5. Orçamento e classificação: campanhas que perdem mais de 20% da parcela de impressões por orçamento enquanto o CPA está no desejado ou abaixo dele (subfinanciadas), e as que perdem mais de 30% por classificação (relevância ou lance).
+6. Performance Max: participação do custo por canal; termos de marca nos insights de termos de pesquisa sem exclusões de marca; parcela de impressões das campanhas de Search em queda de mais de 15% desde o lançamento da PMax.
+7. Adequação dos lances: campanhas com tCPA ou tROAS com menos de 30 conversões em 30 dias; campanhas que erram a meta em mais de 25%.
+8. Estrutura: grupos de anúncios com uma única palavra-chave, grupos de anúncios com 50+ palavras-chave, marca e não marca na mesma campanha, Display expansion ativada em campanhas de Search.
 
-All dollar thresholds are defaults; the user can override them.
+Todos os limites em dólares são padrões; o usuário pode alterá-los.
 
-## Output
-Table 1, sorted by dollars at stake descending:
-area | finding | campaigns affected | dollars at stake (30 days) | verdict (fix now, fix this month, monitor, keep) | skill for the deep dive
+## Saída
+Tabela 1, ordenada por dólares em jogo decrescente:
+área | achado | campanhas afetadas | dólares em jogo (30 dias) | veredito (corrigir agora, corrigir este mês, monitorar, manter) | skill para o aprofundamento
 
-Table 2: tracking checklist, one row per check: check | status (pass, fail, unknown) | evidence.
+Tabela 2: checklist de rastreamento, uma linha por verificação: verificação | status (aprovado, reprovado, desconhecido) | evidência.
 
-Then five sentences: the biggest dollar finding first, then the tracking verdict, then the budget or bidding decision, then the two fixes for this week.
+Em seguida, cinco frases: primeiro o maior achado em dólares, depois o veredito de rastreamento, depois a decisão de orçamento ou de lances e, por fim, as duas correções desta semana.

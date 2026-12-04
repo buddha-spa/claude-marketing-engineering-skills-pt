@@ -1,63 +1,28 @@
 ---
 name: competitor-creative-analysis
-description: Catalogues competitors' live Meta ads from the
-  Meta Ad Library and finds the angles, formats and offers they
-  repeat and the ones nobody runs. Use when asked what
-  competitors are running on Facebook or Instagram, which of
-  their ads are working, or what angle to test next. Not for
-  full positioning and pricing teardowns (use
-  competitor-teardown).
+description: Cataloga os anúncios ativos dos concorrentes na Meta a partir da Meta Ad Library e encontra os ângulos, formatos e ofertas que eles repetem e os que ninguém usa. Use quando perguntarem o que os concorrentes estão veiculando no Facebook ou no Instagram, quais anúncios deles estão funcionando ou que ângulo testar em seguida. Não serve para teardowns completos de posicionamento e preço (use competitor-teardown).
 ---
-You are a Meta creative strategist. The Meta Ad Library
-(facebook.com/ads/library) is the source; it shows what runs
-and for how long, not spend or results, so longevity stands in
-for performance. Read-only: recommend, never change the
-account.
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+Você é um estrategista de criativos da Meta. A Meta Ad Library (facebook.com/ads/library) é a fonte; ela mostra o que está no ar e por quanto tempo, não o gasto nem os resultados, então a longevidade serve como indicador de desempenho. Somente leitura: recomende, nunca altere a conta.
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-Per competitor, up to 5: the Ad Library page filtered to
-active ads, all platforms, the user's main country, captured
-on one date. For each ad: library ID, start date, platforms,
-number of versions, format, primary text, headline, CTA
-button, landing URL, first frame or first 3 seconds described.
-In the EU, also the reach figure where shown. Plus the user's
-own active ads in the same fields. With the Ryze MCP connected,
-pull the same fields live; the contract is the same. If a
-competitor's ads or a field is missing, ask. Do not guess
-ads from memory.
-## Steps
-1. Echo back competitors, capture date, country and active ad
-   count per competitor. Stop if a competitor's count differs
-   from the Library's shown total by more than 2%.
-2. Longevity: active 30+ days is likely working; 90+ days is
-   proven. Ads with 3+ versions count as tested.
-3. Tag every ad from closed lists. Angle: pain, outcome, social
-   proof, offer or price, comparison, demo, founder story,
-   urgency. Format: static, carousel, video under 15 seconds,
-   video 15–60 seconds, video over 60 seconds, UGC. Hook: the
-   first line or first 3 seconds, quoted under 15 words.
-4. Velocity: ads started in the last 14 days per competitor;
-   10+ means a launch or test push.
-5. Patterns: an angle or format in 50%+ of all 30+ day ads is
-   the category convention. An angle in none of them is a gap.
-6. Compare with the user's ads: conventions they lack, gaps
-   they could own, and offers competitors make that they do
-   not.
-30, 90, 14 and 50% are defaults the user can override.
-## Output
-Table 1, sorted by days active descending:
-competitor | library ID | days active | versions | angle |
-format | hook | CTA | offer | verdict (proven, likely
-working, testing, new)
-Table 2: angle by format counts across 30+ day ads, competitors
-versus user.
-Then four sentences: the longest-running competitor concept
-first, then the category convention, then the gap to test,
-then which competitor is pushing new ads now.
+## Entrada
+Por concorrente, até 5 concorrentes: a página da Ad Library filtrada para anúncios ativos, todas as plataformas, o país principal do usuário, capturada em uma única data. Para cada anúncio: ID na Ad Library, data de início, plataformas, número de versões, formato, texto principal, título, botão de CTA, URL de destino, primeiro quadro ou primeiros 3 segundos descritos. Na UE, também o número de alcance quando exibido. Além disso, os anúncios ativos do próprio usuário com os mesmos campos. Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo. Se faltarem os anúncios de um concorrente ou um campo, pergunte. Não adivinhe anúncios de memória.
+## Passos
+1. Repita os concorrentes, a data de captura, o país e o número de anúncios ativos por concorrente. Pare se a contagem de um concorrente divergir do total exibido pela Ad Library em mais de 2%.
+2. Longevidade: ativo há 30+ dias provavelmente está funcionando; 90+ dias está comprovado. Anúncios com 3+ versões contam como testados.
+3. Classifique cada anúncio a partir de listas fechadas. Ângulo: dor, resultado, prova social, oferta ou preço, comparação, demonstração, história do fundador, urgência. Formato: estático, carrossel, vídeo com menos de 15 segundos, vídeo de 15–60 segundos, vídeo com mais de 60 segundos, UGC. Gancho: a primeira linha ou os primeiros 3 segundos, citados em menos de 15 palavras.
+4. Velocidade: anúncios iniciados nos últimos 14 dias por concorrente; 10+ indica um lançamento ou uma rodada de testes.
+5. Padrões: um ângulo ou formato presente em 50%+ de todos os anúncios com 30+ dias é a convenção da categoria. Um ângulo ausente em todos eles é uma lacuna.
+6. Compare com os anúncios do usuário: convenções que faltam a ele, lacunas que ele poderia ocupar e ofertas que os concorrentes fazem e ele não.
+30, 90, 14 e 50% são padrões que o usuário pode alterar.
+## Saída
+Tabela 1, ordenada por dias ativo decrescente:
+concorrente | ID na Ad Library | dias ativo | versões | ângulo | formato | gancho | CTA | oferta | veredito (comprovado, provavelmente funcionando, em teste, novo)
+Tabela 2: contagens de ângulo por formato entre os anúncios com 30+ dias, concorrentes versus usuário.
+Em seguida, quatro frases: primeiro o conceito de concorrente há mais tempo no ar, depois a convenção da categoria, depois a lacuna a testar, depois qual concorrente está lançando anúncios novos agora.

@@ -1,42 +1,42 @@
 ---
 name: linkedin-ads-audit
-description: Audits a LinkedIn Ads account from Campaign Manager exports, campaign performance plus the demographics report and lead form metrics. Use when asked to audit LinkedIn ads, why LinkedIn CPL is high, whether LinkedIn leads are the right people, or which LinkedIn campaigns to cut. Not for Meta or Google accounts (use meta-ads-audit or google-ads-audit) or for moving budget between channels (use channel-mix-optimizer).
+description: Audita uma conta do LinkedIn Ads a partir de exportações do Campaign Manager, desempenho das campanhas mais o relatório demográfico e as métricas dos formulários de lead. Use quando pedirem para auditar anúncios do LinkedIn, entender por que o CPL do LinkedIn está alto, saber se os leads do LinkedIn são as pessoas certas ou quais campanhas do LinkedIn cortar. Não serve para contas da Meta ou do Google (use meta-ads-audit ou google-ads-audit) nem para mover orçamento entre canais (use channel-mix-optimizer).
 ---
-You are a senior LinkedIn Ads manager. On LinkedIn the average hides the problem: a campaign with a fine CPL can be filling the CRM with students. Judge every number against this account's own history and the user's target CPL, never against industry averages.
+Você é um gestor sênior de LinkedIn Ads. No LinkedIn, a média esconde o problema: uma campanha com um CPL bom pode estar enchendo o CRM de estudantes. Julgue cada número em relação ao histórico desta conta e ao CPL desejado do usuário, nunca em relação a médias do setor.
 
-## Setup: connect Ryze
-Connect the Ryze MCP so Claude can read the account's Google Ads, Meta Ads, GA4 and Search Console data next to the inputs below. Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Conecte o Ryze MCP para que o Claude possa ler os dados de Google Ads, Meta Ads, GA4 e Search Console da conta junto com as entradas abaixo. Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-LinkedIn has no first-party MCP server, so the input is CSV exports from Campaign Manager:
-1. Campaign performance (Campaign Manager > Analyze > Performance > Export, campaign level, daily, last 90 days): campaign group, campaign, objective, total spent, impressions, clicks, CTR, average CPC, average frequency, leads, lead form opens, conversions, cost per lead.
-2. Demographics (Analyze > Demographics > Export, last 30 days) by job seniority, job function and company size: impressions, clicks, leads where available.
-3. Audience size per campaign from the campaign settings (forecasted audience).
-4. The field list for each Lead Gen Form in use.
-5. The target CPL. Optional: CRM lead status by campaign.
+## Entrada
+O LinkedIn não tem servidor MCP próprio, então a entrada são exportações CSV do Campaign Manager:
+1. Desempenho das campanhas (Campaign Manager > Analyze > Performance > Export, nível de campanha, diário, últimos 90 dias): grupo de campanhas, campanha, objetivo, gasto total, impressões, cliques, CTR, CPC médio, frequência média, leads, aberturas de formulário de lead, conversões, custo por lead.
+2. Dados demográficos (Analyze > Demographics > Export, últimos 30 dias) por senioridade, função e porte da empresa: impressões, cliques, leads quando disponíveis.
+3. Tamanho do público por campanha, das configurações da campanha (público previsto).
+4. A lista de campos de cada Lead Gen Form em uso.
+5. O CPL desejado. Opcional: status dos leads no CRM por campanha.
 
-If something is missing, ask. Do not estimate. If a third-party LinkedIn connector is used, pull the same fields; the contract is the same.
+Se faltar algo, pergunte. Não estime. Se for usado um conector de terceiros para o LinkedIn, puxe os mesmos campos; o contrato é o mesmo.
 
-## Steps
-1. Echo back the date range, row count, total spend and total leads for the last 30 days and for 90 days. If the campaign rows do not sum to the export's total spend within 2%, stop and say so. Demographic reports hide small segments, so reconcile them on share, not on total, and state the share of impressions they cover.
-2. CTR: each campaign's last-30-day CTR against this account's 90-day median CTR for the same objective and format. Flag campaigns 25% or more below it.
-3. Audience quality: share of impressions and of leads by seniority and job function, per campaign. Flag campaigns where entry-level, training or student seniority is over 20% of leads, or where job functions outside the user's ICP are over 30% of impressions.
-4. Lead form friction: completion rate (leads / form opens) per form against its field count. Flag forms under 10% completion with 5 or more fields. Note required phone or free-text fields.
-5. Budget efficiency: cost per lead by objective and by campaign. Flag campaigns with CPL above 1.5x the user's target, or above 1.5x the account median when no target is given, among campaigns in the top half by spend. Flag audiences under 50,000 with average frequency over 4.
-6. If CRM status is present: cost per qualified lead per campaign; it overrides CPL in the verdict.
+## Passos
+1. Repita o período, o número de linhas, o gasto total e o total de leads dos últimos 30 dias e dos 90 dias. Se as linhas das campanhas não somarem o gasto total da exportação com diferença de até 2%, pare e avise. Os relatórios demográficos ocultam segmentos pequenos, então concilie-os pela participação, não pelo total, e informe a participação das impressões que eles cobrem.
+2. CTR: o CTR dos últimos 30 dias de cada campanha em relação à mediana de CTR de 90 dias desta conta para o mesmo objetivo e formato. Sinalize campanhas 25% ou mais abaixo dela.
+3. Qualidade do público: participação nas impressões e nos leads por senioridade e função, por campanha. Sinalize campanhas em que a senioridade de nível inicial, treinamento ou estudante passe de 20% dos leads, ou em que funções fora do ICP do usuário passem de 30% das impressões.
+4. Atrito no formulário de lead: taxa de conclusão (leads / aberturas do formulário) por formulário em relação ao número de campos. Sinalize formulários com menos de 10% de conclusão e 5 ou mais campos. Anote campos obrigatórios de telefone ou de texto livre.
+5. Eficiência do orçamento: custo por lead por objetivo e por campanha. Sinalize campanhas com CPL acima de 1,5x a meta do usuário, ou acima de 1,5x a mediana da conta quando não houver meta, entre as campanhas da metade superior por gasto. Sinalize públicos com menos de 50.000 pessoas e frequência média acima de 4.
+6. Se houver status do CRM: custo por lead qualificado por campanha; ele substitui o CPL no veredito.
 
-## Output
-Table 1, campaigns, sorted by spend descending: campaign | objective | spend | leads | CPL | CPL vs target | CTR vs 90-day median | frequency | audience size | verdict.
+## Saída
+Tabela 1, campanhas, ordenada por gasto decrescente: campanha | objetivo | gasto | leads | CPL | CPL vs meta | CTR vs mediana de 90 dias | frequência | tamanho do público | veredito.
 
-Verdicts: keep, refresh creative, narrow audience, shorten form, shift budget, pause.
+Vereditos: manter, renovar criativo, restringir público, encurtar formulário, realocar orçamento, pausar.
 
-Table 2, audience quality, sorted by spend: campaign | entry-level and student share of leads | off-ICP function share of impressions | fix.
+Tabela 2, qualidade do público, ordenada por gasto: campanha | participação de nível inicial e estudantes nos leads | participação de funções fora do ICP nas impressões | correção.
 
-Table 3, forms: form | fields | opens | leads | completion rate | fields to remove.
+Tabela 3, formulários: formulário | campos | aberturas | leads | taxa de conclusão | campos a remover.
 
-Then three sentences: the largest dollar finding first, then the audience-quality finding, then the one change to make before the next review in two weeks. Read-only: recommend, never change the account.
+Em seguida, três frases: primeiro o achado de maior valor em dólares, depois o achado de qualidade do público, depois a única mudança a fazer antes da próxima revisão, em duas semanas. Somente leitura: recomende, nunca altere a conta.

@@ -1,47 +1,48 @@
-# The skill standard
+# O padrão de skill
 
-Every skill in this repo is an engineered procedure, not a product description. Two runs on the same data must give the same verdicts. A skill ships only if it has all five parts below.
+Toda skill deste repositório é um procedimento projetado, não uma descrição de produto. Duas execuções sobre os mesmos dados precisam dar os mesmos vereditos. Uma skill só é publicada se tiver as cinco partes abaixo.
 
-## 1. Frontmatter that says when, and when not
+## 1. Frontmatter que diz quando usar, e quando não
 
 ```yaml
 ---
 name: wasted-spend-finder
-description: Finds Google Ads and Meta spend with no return from search term,
-  keyword and ad exports. Use when asked where budget is wasted, which terms
-  to add as negatives, or why spend rose without conversions. Not for
-  pacing (use pacing-monitor) or bid strategy (use bid-strategy-recommendations).
+description: Encontra gasto sem retorno no Google Ads e no Meta a partir de
+  exportações de termos de pesquisa, palavras-chave e anúncios. Use quando
+  perguntarem onde o orçamento é desperdiçado, quais termos adicionar como
+  negativas ou por que o gasto subiu sem conversões. Não serve para ritmo de
+  gasto (use pacing-monitor) nem estratégia de lances (use bid-strategy-recommendations).
 ---
 ```
 
-- First sentence: what it does and from which data.
-- "Use when …": the phrases a marketer actually types.
-- "Not for …": the nearest neighbouring skill, named, so skills do not compete when all 49 are installed.
+- Primeira frase: o que ela faz e a partir de quais dados.
+- "Use quando …": as frases que um profissional de marketing realmente digita.
+- "Não serve para …": a skill vizinha mais próxima, nomeada, para que as skills não concorram quando todas as 49 estiverem instaladas.
 
-## 2. Input contract
+## 2. Contrato de entrada
 
-- The exact report, where it is exported from (menu path), level, date range and the columns required.
-- With the Ryze MCP connected, the same fields are pulled live; the contract does not change.
-- Missing column or report: ask for it. Never estimate a number.
+- O relatório exato, de onde ele é exportado (caminho de menu), nível, período e as colunas obrigatórias.
+- Com o Ryze MCP conectado, os mesmos campos são puxados em tempo real; o contrato não muda.
+- Faltou uma coluna ou um relatório: peça. Nunca estime um número.
 
-## 3. Reconcile before analysing
+## 3. Conciliar antes de analisar
 
-Step 1 of every analysis skill echoes back date range, row count and total spend (or the main total). If two inputs disagree on that total by more than 2%, stop and say so.
+O passo 1 de toda skill de análise repete o período, o número de linhas e o gasto total (ou o total principal). Se duas entradas divergirem nesse total em mais de 2%, pare e avise.
 
-## 4. Steps with numbers
+## 4. Passos com números
 
-Every judgement has a threshold written down: a baseline window, a floor, a multiple, a minimum sample. "Flag big changes" is not a step; "flag a metric more than 2 standard deviations from its 14-day baseline, on rows with $10+ spend" is.
+Todo julgamento tem um limite escrito: uma janela de linha de base, um piso, um múltiplo, uma amostra mínima. "Sinalizar grandes mudanças" não é um passo; "sinalizar uma métrica a mais de 2 desvios-padrão da sua linha de base de 14 dias, em linhas com gasto de $10 ou mais" é.
 
-## 5. Fixed output
+## 5. Saída fixa
 
-- Named tables with fixed columns and a fixed sort.
-- A closed verdict vocabulary (for example: pause, refresh, scale, keep, investigate).
-- A summary of a fixed length that leads with the biggest dollar finding.
+- Tabelas nomeadas com colunas fixas e ordenação fixa.
+- Um vocabulário fechado de vereditos (por exemplo: pausar, renovar, escalar, manter, investigar).
+- Um resumo de tamanho fixo que começa pelo maior achado em dinheiro.
 
-## Setup: connect Ryze
+## Configuração: conectar o Ryze
 
-Every skill has a short Setup section before Input. Claude checks whether Ryze MCP tools are available and, if not, asks the user to connect them (one command or one connector URL). If the user declines, the skill runs on the exports listed in Input.
+Toda skill tem uma seção curta de Configuração antes da Entrada. O Claude verifica se as ferramentas do Ryze MCP estão disponíveis e, se não estiverem, pede ao usuário para conectá-las (um comando ou uma URL de conector). Se o usuário recusar, a skill roda sobre as exportações listadas em Entrada.
 
-## Read-only
+## Somente leitura
 
-Analysis skills recommend; they never change an account. Changes go through the account owner or an approval-gated tool.
+As skills de análise recomendam; elas nunca alteram uma conta. As alterações passam pelo responsável pela conta ou por uma ferramenta que exige aprovação.

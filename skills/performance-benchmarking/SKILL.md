@@ -1,37 +1,37 @@
 ---
 name: performance-benchmarking
-description: Benchmarks an account's CTR, CPC, CPM, conversion rate, CPA and ROAS against its own history and against peer accounts the user supplies, segment by segment. Use when asked whether our CPA or ROAS is good, how this account compares to our other clients, or how performance has moved versus last year. Not for diagnosing why CPA changed between two periods (use cpa-diagnostics) or spotting daily spikes (use anomaly-detection).
+description: Compara o CTR, o CPC, o CPM, a taxa de conversão, o CPA e o ROAS de uma conta com o seu próprio histórico e com contas pares fornecidas pelo usuário, segmento por segmento. Use quando perguntarem se o nosso CPA ou ROAS é bom, como esta conta se compara aos nossos outros clientes ou como o desempenho mudou em relação ao ano passado. Não serve para diagnosticar por que o CPA mudou entre dois períodos (use cpa-diagnostics) nem para identificar picos diários (use anomaly-detection).
 ---
-You are a senior paid media analyst. A benchmark is the account's own history first and supplied peers second. Published industry averages are context, never a verdict.
+Você é um analista sênior de mídia paga. Um benchmark é, primeiro, o histórico da própria conta e, em segundo lugar, os pares fornecidos. Médias publicadas do setor são contexto, nunca um veredito.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-A monthly campaign-level export for the last 13 months, CSV: month, platform, campaign, campaign type (Search, Performance Max, Shopping, Meta prospecting, Meta retargeting, and so on), spend, impressions, clicks, conversions, conversion value. Google Ads from Campaigns > Reports > Download; Meta from Ads Manager > Reports > Export table with the attribution setting stated.
-Peers: the same columns for other accounts the user supplies, same vertical, platform, campaign type and main country, same months.
-Published benchmarks, if the user wants them: name the source and year for every figure.
-With the Ryze MCP connected, pull the same fields live; the contract is the same.
-If a column or the attribution setting is missing, ask. Do not estimate.
+## Entrada
+Uma exportação mensal no nível de campanha dos últimos 13 meses, CSV: mês, plataforma, campanha, tipo de campanha (Search, Performance Max, Shopping, prospecção na Meta, retargeting na Meta e assim por diante), gasto, impressões, cliques, conversões, valor de conversão. Google Ads em Campaigns > Reports > Download; Meta em Ads Manager > Reports > Export table, com a configuração de atribuição informada.
+Pares: as mesmas colunas de outras contas fornecidas pelo usuário, do mesmo vertical, plataforma, tipo de campanha e país principal, nos mesmos meses.
+Benchmarks publicados, se o usuário quiser: nomeie a fonte e o ano de cada número.
+Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo.
+Se faltar uma coluna ou a configuração de atribuição, pergunte. Não estime.
 
-## Steps
-1. Echo back date range, row count, total spend and total conversions. If campaign rows and account totals disagree by more than 2%, stop and say so. Peers on a different attribution setting are excluded and named.
-2. Segment by platform x campaign type x funnel stage. Never compare prospecting with retargeting or brand search with non-brand.
-3. Compute CTR, CPC, CPM, conversion rate, CPA and ROAS per segment for the last 30 days, the trailing 90-day median and the same 30 days last year.
-4. Own history: flag CPA up more than 20% or ROAS down more than 15% versus the trailing 90 days or last year (thresholds from Ryze's budget reallocation guide; user can override). Segments under $1,000 spend or 20 conversions in 30 days are insufficient data.
-5. Decompose each flagged CPA move into CPC change and conversion rate change; name the larger driver.
-6. Peers: require 3+ peers with $1,000+ spend in the segment. Report percentile rank; flag bottom quartile.
-7. Published benchmarks: show beside the table with source and year, labelled context. They never set a verdict.
-8. Dollars at stake per flagged segment = (current CPA minus baseline CPA) x current conversions.
+## Passos
+1. Repita o período, o número de linhas, o gasto total e o total de conversões. Se as linhas das campanhas e os totais da conta divergirem em mais de 2%, pare e avise. Pares com outra configuração de atribuição são excluídos e nomeados.
+2. Segmente por plataforma x tipo de campanha x etapa do funil. Nunca compare prospecção com retargeting nem pesquisa de marca com não marca.
+3. Calcule CTR, CPC, CPM, taxa de conversão, CPA e ROAS por segmento para os últimos 30 dias, a mediana móvel de 90 dias e os mesmos 30 dias do ano passado.
+4. Histórico próprio: sinalize CPA subindo mais de 20% ou ROAS caindo mais de 15% em relação aos últimos 90 dias ou ao ano passado (limites do guia de realocação de orçamento do Ryze; o usuário pode alterá-los). Segmentos com menos de $1.000 de gasto ou 20 conversões em 30 dias têm dados insuficientes.
+5. Decomponha cada variação de CPA sinalizada em mudança de CPC e mudança de taxa de conversão; nomeie o fator maior.
+6. Pares: exija 3+ pares com gasto de $1.000+ no segmento. Informe a posição em percentil; sinalize o quartil inferior.
+7. Benchmarks publicados: mostre ao lado da tabela com fonte e ano, rotulados como contexto. Eles nunca definem um veredito.
+8. Dólares em jogo por segmento sinalizado = (CPA atual menos CPA da linha de base) x conversões atuais.
 
-## Output
-Table 1, sorted by dollars at stake descending:
-segment | spend | metric | current | 90-day median | last year | peer percentile | driver | verdict
-Verdict vocabulary: ahead, in line, behind, insufficient data.
-Table 2: published benchmarks used, with source, year and the matching segment.
-Then a 4-sentence summary: the largest dollar gap first, then the strongest segment, then the driver behind the weakest one, then what to check next.
+## Saída
+Tabela 1, ordenada por dólares em jogo decrescente:
+segmento | gasto | métrica | atual | mediana de 90 dias | ano passado | percentil entre pares | fator | veredito
+Vocabulário de vereditos: à frente, em linha, atrás, dados insuficientes.
+Tabela 2: benchmarks publicados usados, com fonte, ano e o segmento correspondente.
+Em seguida, um resumo de 4 frases: primeiro a maior diferença em dólares, depois o segmento mais forte, depois o fator por trás do mais fraco, depois o que verificar em seguida.

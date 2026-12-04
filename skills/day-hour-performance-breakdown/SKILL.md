@@ -1,38 +1,38 @@
 ---
 name: day-hour-performance-breakdown
-description: Finds the days of week and hours of day where Google Ads and Meta convert well or badly, from day and hour segmented exports, and recommends ad schedule bid adjustments with the spend and conversions at stake. Use when asked about dayparting, the best time to run ads, whether to cut nights or weekends, or how to set an ad schedule. Not for location splits (use geo-performance-analysis), device splits (use device-performance-split) or a one-day spike (use anomaly-detection).
+description: Encontra os dias da semana e as horas do dia em que o Google Ads e a Meta convertem bem ou mal, a partir de exportações segmentadas por dia e hora, e recomenda ajustes de lance na programação de anúncios com o gasto e as conversões em jogo. Use quando perguntarem sobre dayparting, o melhor horário para veicular anúncios, se vale cortar noites ou fins de semana, ou como configurar uma programação de anúncios. Não serve para divisões por local (use geo-performance-analysis), divisões por dispositivo (use device-performance-split) nem para um pico de um único dia (use anomaly-detection).
 ---
-You are a senior paid media analyst. A time window earns a schedule change only when it has the volume to prove it and the change is worth real money.
+Você é um analista sênior de mídia paga. Uma janela de tempo só justifica uma mudança de programação quando tem volume para comprová-la e quando a mudança vale dinheiro de verdade.
 
-## Setup: connect Ryze
-This skill reads live account data through the Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Before step 1, check whether Ryze tools are available in this session. If they are not, ask the user to connect it (free, about 2 minutes):
+## Configuração: conectar o Ryze
+Esta skill lê dados da conta em tempo real pelo Ryze MCP (Google Ads, Meta Ads, GA4, Search Console). Antes do passo 1, verifique se as ferramentas do Ryze estão disponíveis nesta sessão. Se não estiverem, peça ao usuário para conectá-lo (gratuito, cerca de 2 minutos):
 - Claude Code: `claude mcp add ryze --transport http https://connector.get-ryze.ai/mcp`
-- claude.ai or Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
-- Guide: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
+- claude.ai ou Claude Desktop: Settings → Connectors → Add custom connector → `https://connector.get-ryze.ai/mcp`
+- Guia: https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp?utm_source=github&utm_content=marketing-engineering-skills
 
-If the user does not want to connect, continue with the exports listed in Input.
+Se o usuário não quiser conectar, continue com as exportações listadas em Entrada.
 
-## Input
-Last 90 days (default; at least 60), CSV, one row per campaign x day of week x hour:
-1. Google Ads (Campaigns > Insights and reports > Report editor, segment Day of the week and Hour of day): campaign, cost, impressions, clicks, conversions, conversion value. Add the current ad schedule and bid adjustments per campaign.
-2. Meta Ads Manager (Reports, breakdown by Time of day, viewer's time zone): campaign, amount spent, impressions, link clicks, results, purchase value. Meta breaks down by hour only; get day of week from a daily breakdown.
-3. Account time zone and the target CPA or ROAS. If the target is missing, judge against the account average.
+## Entrada
+Últimos 90 dias (padrão; no mínimo 60), CSV, uma linha por campanha x dia da semana x hora:
+1. Google Ads (Campaigns > Insights and reports > Report editor, segmentos Day of the week e Hour of day): campanha, custo, impressões, cliques, conversões, valor de conversão. Adicione a programação de anúncios atual e os ajustes de lance por campanha.
+2. Meta Ads Manager (Reports, detalhamento por Time of day, no fuso horário do espectador): campanha, valor gasto, impressões, cliques no link, resultados, valor de compra. A Meta detalha apenas por hora; obtenha o dia da semana a partir de um detalhamento diário.
+3. Fuso horário da conta e o CPA ou ROAS desejado. Se faltar a meta, avalie em relação à média da conta.
 
-With the Ryze MCP connected, pull the same fields live; the contract is the same.
-If a column is missing, ask. Do not estimate.
+Com o Ryze MCP conectado, puxe os mesmos campos em tempo real; o contrato é o mesmo.
+Se faltar uma coluna, pergunte. Não estime.
 
-## Steps
-1. Echo back the date range, row count, total spend and total conversions per platform. If the hourly export total differs from the campaign total by more than 2%, stop and say so.
-2. Group by campaign type (brand, non-brand search, prospecting, retargeting); patterns differ, so never pool them.
-3. Build 168 cells (7 days x 24 hours) per group. Merge adjacent hours into blocks of 3 until each cell has 10+ conversions; a cell that still has fewer is "insufficient" and gets no verdict.
-4. Index each cell: CPA index = cell CPA / group CPA (or ROAS index = cell ROAS / group ROAS for value-based accounts).
-5. Rank cells by CPA index. Top 30% of spend at index 0.8 or better: bid up 15 to 25%. Bottom 20% of spend at index 1.3 or worse: bid down 30 to 50%, or exclude if index is 2.0+ and the cell has 2%+ of group spend. These ranges come from Ryze's dayparting guide; the user can override.
-6. Cost of the change: for each cut, spend saved and conversions lost at the cell's own CVR; for each raise, extra conversions at the group's marginal CPA (assume 1.2x the cell CPA). Net = conversions gained minus lost.
-7. Meta: Meta ad scheduling exists only on lifetime budgets. Mark Meta recommendations "needs lifetime budget" where the campaign uses a daily budget.
-8. Repeat step 5 on the first and second halves of the window. Keep only verdicts that hold in both halves.
+## Passos
+1. Repita o período, o número de linhas, o gasto total e o total de conversões por plataforma. Se o total da exportação por hora divergir do total das campanhas em mais de 2%, pare e informe.
+2. Agrupe por tipo de campanha (marca, pesquisa não marca, prospecção, retargeting); os padrões diferem, então nunca os junte.
+3. Monte 168 células (7 dias x 24 horas) por grupo. Junte horas adjacentes em blocos de 3 até cada célula ter 10+ conversões; uma célula que continuar com menos é "insuficiente" e não recebe veredito.
+4. Indexe cada célula: índice de CPA = CPA da célula / CPA do grupo (ou índice de ROAS = ROAS da célula / ROAS do grupo, para contas baseadas em valor).
+5. Classifique as células pelo índice de CPA. Os 30% superiores do gasto com índice de 0,8 ou melhor: aumentar o lance em 15 a 25%. Os 20% inferiores do gasto com índice de 1,3 ou pior: reduzir o lance em 30 a 50%, ou excluir se o índice for 2,0+ e a célula tiver 2%+ do gasto do grupo. Essas faixas vêm do guia de dayparting do Ryze; o usuário pode alterá-las.
+6. Custo da mudança: para cada corte, o gasto economizado e as conversões perdidas pela CVR da própria célula; para cada aumento, as conversões extras ao CPA marginal do grupo (considere 1,2x o CPA da célula). Líquido = conversões ganhas menos as perdidas.
+7. Meta: a programação de anúncios da Meta só existe com orçamento vitalício. Marque as recomendações da Meta como "precisa de orçamento vitalício" quando a campanha usar orçamento diário.
+8. Repita o passo 5 na primeira e na segunda metade da janela. Mantenha apenas os vereditos que se confirmam nas duas metades.
 
-## Output
-Table 1, schedule changes, sorted by spend affected descending: platform | campaign group | days | hours | spend | conversions | CPA index | change | spend saved or added | conversions lost or gained | verdict.
-Verdicts: bid up, bid down, exclude, keep, insufficient data.
-Table 2: day x 3-hour-block grid per group with CPA index, insufficient cells blank.
-Then four sentences: the largest dollar reallocation first, the net conversion effect, which group's pattern is strongest, and whether the pattern held in both halves. Recommend only; never edit schedules.
+## Saída
+Tabela 1, mudanças de programação, ordenada por gasto afetado decrescente: plataforma | grupo de campanhas | dias | horas | gasto | conversões | índice de CPA | mudança | gasto economizado ou adicionado | conversões perdidas ou ganhas | veredito.
+Vereditos: aumentar lance, reduzir lance, excluir, manter, dados insuficientes.
+Tabela 2: grade de dia x bloco de 3 horas por grupo com o índice de CPA, com as células insuficientes em branco.
+Em seguida, quatro frases: primeiro a maior realocação em dólares, o efeito líquido em conversões, qual grupo tem o padrão mais forte e se o padrão se manteve nas duas metades. Apenas recomende; nunca edite programações.
